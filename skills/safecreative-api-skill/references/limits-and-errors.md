@@ -10,7 +10,7 @@ Every error (except the OAuth endpoints, see [auth](auth.md)) is:
     "code": "validation_error",
     "message": "The title is required.",
     "retryable": false,
-    "doc_url": "https://api.safecreative.org/v3/docs/errors#validation_error",
+    "doc_url": "https://api.safecreative.org/v3/docs#description/validation_error",
     "request_id": "req_7f3a2c9e10b4",
     "errors": [ { "field": "title", "message": "…" } ],
     "data": { }

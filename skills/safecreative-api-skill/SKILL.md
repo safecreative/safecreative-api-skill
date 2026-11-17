@@ -130,10 +130,13 @@ They send requests only to the Safe Creative API (and the upload URL it returns)
 ## Documentation
 
 - Reference: https://api.safecreative.org/v3/docs (deep links `#<operationId>`, e.g. `#registerWork`)
-- Guide: https://api.safecreative.org/v3/docs/guide
-- For agents: https://api.safecreative.org/v3/docs/agents and https://api.safecreative.org/v3/docs/llms.txt (the
-  Markdown versions of the documentation)
+- Guide: https://api.safecreative.org/v3/docs/guide (the migration from v2 and the page for agents are its last
+  sections)
+- Markdown, for agents: https://api.safecreative.org/v3/docs/guide.md?lang=en (the whole guide; `lang=es` in Spanish),
+  https://api.safecreative.org/v3/docs/agents.md, https://api.safecreative.org/v3/docs/errors.md and
+  https://api.safecreative.org/v3/docs/changelog.md; the index is https://api.safecreative.org/v3/docs/llms.txt
 - Contract: https://api.safecreative.org/v3/openapi.yaml (also `openapi.json`)
-- Errors: https://api.safecreative.org/v3/docs/errors · Changelog: https://api.safecreative.org/v3/docs/changelog
+- Errors: the `doc_url` of each error (for example https://api.safecreative.org/v3/docs#description/validation_error)
+  · Changelog: https://api.safecreative.org/v3/docs/changelog
 
 An MCP server (`mcp.safecreative.org`) will come later; until then, call the API directly with these rules.

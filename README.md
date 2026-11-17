@@ -53,7 +53,10 @@ export SC_API_KEY=sc_test_...        # Settings › API of your Safe Creative ac
 ## Documentation
 
 - Reference: https://api.safecreative.org/v3/docs · Guide: https://api.safecreative.org/v3/docs/guide
-- For agents: https://api.safecreative.org/v3/docs/agents · https://api.safecreative.org/v3/docs/llms.txt
+- For agents: https://api.safecreative.org/v3/docs/guide#agents · Markdown:
+  https://api.safecreative.org/v3/docs/guide.md?lang=en, https://api.safecreative.org/v3/docs/agents.md,
+  https://api.safecreative.org/v3/docs/errors.md, https://api.safecreative.org/v3/docs/changelog.md and the index
+  https://api.safecreative.org/v3/docs/llms.txt
 - Contract: https://api.safecreative.org/v3/openapi.yaml
 
 ## Development
