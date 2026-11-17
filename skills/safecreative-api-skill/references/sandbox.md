@@ -6,7 +6,7 @@
 
 ## Getting in
 
-- There is no sign-up on the sandbox: the person creates a **sandbox key** (`sc_test_…`) in Settings › API of their
+- There is no sign-up on the sandbox: the person creates a **sandbox key** (`sc_test_…`) in My account › API of their
   real account (`https://www.safecreative.org/settings/api`). The first one provisions a sandbox copy of the account
   (same user code, name and email; no password, there is no website there) with the **same plan** as production. The
   key and its revocation are copied to the sandbox within moments; the console shows the state.

@@ -11,7 +11,7 @@ Every request carries `Authorization: Bearer <credential>`. There are no anonymo
 | `sc_test_…` | `https://sandbox.safecreative.org/v3` | your own sandbox copy of the account; nothing has probative value |
 | `sc_live_…` | `https://api.safecreative.org/v3` | real data: registrations are permanent, dated evidence |
 
-- Keys are created by a person in **Settings › API** of their Safe Creative account (`https://www.safecreative.org/settings/api`),
+- Keys are created by a person in **My account › API** of their Safe Creative account (`https://www.safecreative.org/settings/api`),
   choosing *Production* or *Sandbox*. The secret is shown **once**. The API cannot create keys.
 - A key acts on the account with the visibility of the user who created it: the owner, or an operator (an operator
   without the admin role only sees its own works and those of its departments).
@@ -65,7 +65,7 @@ filters with `api_key_id`. `sections` are the sections enabled for the account (
 
 For applications used by several Safe Creative users. Not needed to automate your own account: use an API key.
 
-- **Clients** (`client_id` `scc_…`, secret `scs_…`, shown once) are requested in Settings › API and must be
+- **Clients** (`client_id` `scc_…`, secret `scs_…`, shown once) are requested in My account › API and must be
   **approved by Safe Creative** before they work (`invalid_client` until then). Confidential or public; public clients
   must use PKCE and cannot use `client_credentials`.
 - **Authorization code + PKCE (S256 only)**: send the user to `https://www.safecreative.org/oauth/authorize` with

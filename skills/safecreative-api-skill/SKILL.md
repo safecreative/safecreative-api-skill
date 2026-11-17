@@ -21,7 +21,7 @@ declarations are true. Do not write code, comments or messages that claim otherw
 - **Servers**: production `https://api.safecreative.org/v3` with `sc_live_…` keys; **sandbox**
   `https://sandbox.safecreative.org/v3` with `sc_test_…` keys (same version and contract, own data, no probative
   value). A key only works on its own server. Read the base URL from configuration.
-- **Auth**: `Authorization: Bearer <key>`. Keys are created by the person in Settings › API of their account; the
+- **Auth**: `Authorization: Bearer <key>`. Keys are created by the person in My account › API; the
   API cannot create them. Read the key from `SC_API_KEY` or a secret store; never hardcode, log or commit it.
   **Start on the sandbox.** OAuth 2.1 exists for applications acting for other users: [auth](references/auth.md).
 - **JSON** in `snake_case`, UTC timestamps with `Z`, public identifiers in `code`, lists as pages with `next_cursor`.

@@ -37,7 +37,7 @@ The same folder is packaged for each kind of client:
 Then give your agent a **sandbox** key, never a live one while developing:
 
 ```
-export SC_API_KEY=sc_test_...        # Settings › API of your Safe Creative account, environment "Sandbox"
+export SC_API_KEY=sc_test_...        # My account › API of your Safe Creative account, environment "Sandbox"
 ```
 
 ## What this plugin runs and connects to
