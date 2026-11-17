@@ -1,0 +1,25 @@
+{
+  "name": "safecreative-api",
+  "displayName": "Safe Creative API",
+  "version": "0.1.0",
+  "description": "Use and integrate the Safe Creative API v3: register creative works as dated evidence, two-step uploads, certificates and proofs, inscriptions, collections, clients and webhooks, with sandbox keys, idempotent retries and agent safety rules.",
+  "author": {
+    "name": "Safe Creative",
+    "url": "https://www.safecreative.org"
+  },
+  "homepage": "https://api.safecreative.org/v3/docs",
+  "documentationUrl": "https://api.safecreative.org/v3/docs/agents",
+  "privacyPolicyUrl": "https://www.safecreative.org/en/privacy",
+  "repository": "https://github.com/safecreative/safecreative-api-skill",
+  "license": "Apache-2.0",
+  "keywords": [
+    "safecreative",
+    "copyright",
+    "intellectual-property",
+    "registration",
+    "evidence",
+    "certificates",
+    "webhooks",
+    "api"
+  ]
+}

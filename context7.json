@@ -1,0 +1,21 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/safecreative/safecreative-api-skill",
+  "projectTitle": "Safe Creative API v3",
+  "description": "API to register creative works as dated evidence of authorship and to manage their certificates, proofs, inscriptions, collections, clients and webhooks.",
+  "folders": [
+    "skills"
+  ],
+  "excludeFolders": [
+    ".claude-plugin",
+    "tests"
+  ],
+  "rules": [
+    "Use a sandbox key (sc_test_..., https://sandbox.safecreative.org/v3) while integrating: no probative value, own data; with live keys (sc_live_..., https://api.safecreative.org/v3) every registration is real, dated evidence.",
+    "Files are uploaded in two steps: POST /uploads, then PUT the bytes to upload_url without Authorization, then poll GET /uploads/{upload_id} until state is ready and reference the upload_id once.",
+    "Send an Idempotency-Key with POST /works and retry a failed or unknown request with the same key and the same body: you get the original answer, never a second registration.",
+    "Nothing is defaulted on POST /works: title, work_type, license and file are required; take codes from GET /catalog/work-types and GET /catalog/licenses.",
+    "402 payment_required carries data.payment_url, the website page where the account pays; the API never pays.",
+    "Decide on error.code and data.reason, never on the message; honour Retry-After on 429 and 503."
+  ]
+}

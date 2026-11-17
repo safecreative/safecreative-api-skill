@@ -1,0 +1,12 @@
+{
+  "name": "safecreative-api",
+  "description": "Safe Creative API v3 plugin for AI coding agents",
+  "owner": { "name": "Safe Creative", "url": "https://www.safecreative.org" },
+  "plugins": [
+    {
+      "name": "safecreative-api",
+      "source": "./",
+      "description": "Use and integrate the Safe Creative API v3: works, uploads, certificates, webhooks and the sandbox."
+    }
+  ]
+}
