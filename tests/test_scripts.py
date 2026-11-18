@@ -148,6 +148,18 @@ class ScriptsTest(unittest.TestCase):
 
     # --- sc_api -----------------------------------------------------------------------------------------------------
 
+    def test_hash_evidence_body(self):
+        path = self.file(b"abc", "evidence.txt")
+        r = self.run_script("sc_hash.py", "--evidence", path)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        hashes = json.loads(r.stdout)["hashes"]
+        self.assertEqual(hashes["file_name"], "evidence.txt")
+        self.assertEqual(hashes["size"], 3)
+        self.assertEqual(hashes["md5"], "900150983cd24fb0d6963f7d28e17f72")
+        self.assertEqual(hashes["sha1"], "a9993e364706816aba3e25717850c26c9cd0d89d")
+        self.assertEqual(hashes["sha256"], "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+        self.assertTrue(hashes["sha512"].startswith("ddaf35a193617aba"))
+
     def test_get_me_sends_the_key(self):
         r = self.run_script("sc_api.py", "get", "/me")
         self.assertEqual(r.returncode, 0, r.stderr)

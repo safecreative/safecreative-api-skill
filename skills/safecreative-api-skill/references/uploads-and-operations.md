@@ -37,7 +37,8 @@ accepts large files up to `max_size`. The content must arrive within one hour of
 (`401 invalid_key` afterwards). Answer: `{ "upload_id": "…", "state": "processing", "sha1": "…", "size": … }`.
 
 **3. Wait until ready** — poll `GET /uploads/{upload_id}` ([getUpload](https://api.safecreative.org/v3/docs/en#getUpload))
-every few seconds: `state` goes `waiting_content` → `processing` → `ready` (or `failed`, with `error`, or `expired`).
+every few seconds: `state` goes `waiting_content` → `processing` → `ready` (or `failed`, with `error`, or `expired`;
+an Evidence upload already used by an operation is `consumed`).
 Once `ready`, check that its `sha1` is the SHA-1 of your file ([scripts/sc_hash.py](../scripts/sc_hash.py)) and
 reference the `upload_id` **once, within 24 hours**, from the operation of its purpose. Only the account that
 created the upload sees it.
@@ -50,7 +51,13 @@ created the upload sees it.
 | `collection_image` | `PUT /collections/{code}/image` |
 | `client_image` | `PUT /clients/{client_id}/image` |
 | `asset_document`, `ingest_document` | the asset portfolio (planned) |
-| `evidence_file`, `signed_document_pdf`, `notification_attachment` | Evidence (planned; the content goes straight to Safe Stamper, `method: POST`) |
+| `evidence_file` | `POST /evidence/files` (`upload_id`): the file is kept by Safe Stamper |
+| `signed_document_pdf` | `POST /evidence/signed-documents` (`upload_id`) |
+| `notification_attachment` | `POST /evidence/notifications` (`attachments`) |
+
+The Evidence purposes go straight to Safe Stamper: `upload_url` is a signed Safe Stamper URL, `method` is `POST` and the
+body is `multipart/form-data` with the file in `file_field` and nothing else. The flow does not change: the upload stays
+`waiting_content` until the file reaches Safe Stamper, then `ready`.
 
 An upload referenced by an operation of another purpose is rejected with `409`.
 
@@ -74,11 +81,15 @@ and `operation.failed` ([webhooks](webhooks.md)). `status` is `pending` or `runn
 | `url_fetch` | `POST /works` with `file.url` | `result.work`: `code` and `state` of the work |
 | `proof` | `POST /works/{code}/proofs/registration`, `POST /works/{code}/proofs/creative-process` | `proof`, `work_code`, `proof_id`, `language`, `email` (only if also emailed) and `download` (`download_url`, `expires_at`, `file_name`) |
 | `ai_request` | `POST /works/{code}/ai-requests` | `result.ai_request`: `id`, `work_code`, `state` |
+| `file_certificate` | `POST /evidence/files` | `result.certificate`: `code`, `state` |
+| `web_capture` | `POST /evidence/web-captures` (the `id` is the `job` of `GET /evidence/web-captures/{job}`) | `result.web_capture` (`job`, `state`) and `result.certificate` (`code`, `type`, `temporary`) |
+| `notification` | `POST /evidence/notifications` | `result.notification`: `code`, `state` |
+| `signed_document` | `POST /evidence/signed-documents` | `result.signed_document`: `code`, `state` |
 
 A failed operation carries `error.code`: `url_fetch_failed` (the file could not be fetched, or the account already
-registered the same content) or `proof_failed`. Other kinds in the contract (`web_capture`, `file_certificate`,
-`signed_document`, `notification`, `report`, `review_act`, `ingest_analysis`) belong to sections
-that are planned.
+registered the same content), `proof_failed`, `ai_request_failed`, `ai_request_cancelled`, `file_certificate_failed`,
+`web_capture_failed`, `notification_failed` or `signed_document_failed`. The kinds `report`, `review_act` and
+`ingest_analysis` belong to the Asset portfolio, which is planned.
 
 ## Downloads
 

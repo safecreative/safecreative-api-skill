@@ -37,7 +37,7 @@ from sc_hash import file_fingerprints  # noqa: E402
 
 PURPOSES = ["work_file", "work_thumbnail", "work_attachment", "collection_image", "client_image",
             "asset_document", "ingest_document", "evidence_file", "signed_document_pdf", "notification_attachment"]
-FINAL_STATES = ("ready", "failed", "expired")
+FINAL_STATES = ("ready", "consumed", "failed", "expired")
 
 
 def send_content(upload, path, content_type, timeout=3600):

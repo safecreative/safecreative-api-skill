@@ -12,8 +12,8 @@ metadata:
 Safe Creative registers creative works (music, text, images, video, software…) as **dated evidence of authorship**:
 each registration keeps the file's fingerprints, a timestamp, the holders of authorship and rights and the
 license, and produces certificates anyone can verify. The API v3 gives programmatic access to that registry
-(**Intellectual Property** section, available) and, later, to the asset portfolio and Safe Stamper evidence
-(**planned**). A registration proves that the file existed and who declared it, and when; it does not prove that the
+(**Intellectual Property** section) and to Safe Stamper **Evidence** (file, web, notification and signature
+certificates); the asset portfolio is **planned**. A registration proves that the file existed and who declared it, and when; it does not prove that the
 declarations are true. Do not write code, comments or messages that claim otherwise.
 
 ## Essentials
@@ -112,7 +112,7 @@ declarations are true. Do not write code, comments or messages that claim otherw
 - [misuse notifications, AI services and claim links](references/incidences-ai-claims.md)
 - [webhooks](references/webhooks.md) — events, envelope, signature verification
 - [sandbox](references/sandbox.md) — provisioning, differences, magic values
-- [asset portfolio and Evidence](references/iac-and-evidence.md) — planned
+- [Evidence, and the asset portfolio](references/iac-and-evidence.md) — file and hash certificates, web captures and navigations, certified notifications, signed documents, credits; the asset portfolio is planned
 
 ## Scripts
 

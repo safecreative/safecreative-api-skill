@@ -43,7 +43,7 @@ Every error (except the OAuth endpoints, see [auth](auth.md)) is:
 | `payload_too_large`, `unsupported_media_type` | 413, 415 | No | Size (`data.max_size`) or type not accepted for the upload `purpose` |
 | `rate_limited` | 429 | Yes, after `Retry-After` | Too many requests per minute for this credential |
 | `api_quota_exceeded` | 429 | At 00:00 UTC | Daily quota of the section used up: stop and tell the person |
-| `not_implemented` | 501 | No | The operation or `purpose` is published as planned |
+| `not_implemented` | 501 | No | The operation or `purpose` is published as planned, or (sandbox) Safe Stamper has no test mode for it (`data.reason: not_in_sandbox`) |
 | `internal` | 500 | Yes, with backoff | Quote `incident_id` |
 | `temporarily_unavailable`, `upstream_unavailable` | 503 | Yes, after `Retry-After` | Transient (a dependency such as the certificate generator or the search engine) |
 

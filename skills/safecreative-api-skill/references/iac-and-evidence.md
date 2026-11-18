@@ -1,23 +1,46 @@
-# Asset portfolio and Evidence (planned)
+# Evidence, and the Asset portfolio (planned)
 
-The API covers three sections of Safe Creative. Today the **Intellectual Property** section (works, collections,
-clients, public queries) and the common part (account, catalogs, uploads, operations, webhooks, OAuth) are available.
-The other two are published in the contract as **planned** (`x-sc-status: planned`): their operations answer
-`501 not_implemented` until they arrive, and their shape may still change.
+The API covers three sections of Safe Creative. **Intellectual Property** (works, collections, clients, public
+queries), **Evidence** (Safe Stamper) and the common part (account, catalogs, uploads, operations, webhooks, OAuth) are
+available. The **Asset portfolio** is published in the contract as planned (`x-sc-status: planned`): its operations
+answer `501 not_implemented` until it arrives.
 
-| Section | Scopes | What it will cover | In the contract today |
-|---|---|---|---|
-| **Asset portfolio** | `assets:read` / `assets:write`, `trademarks:read` | assets, their documents and holders, people, alerts, reviews, valuation, reports, AI ingestion of documents; trademark procedures read only | `GET /assets` ([listAssets](https://api.safecreative.org/v3/docs/en#listAssets)); upload purposes `asset_document` and `ingest_document`; operation kinds `report`, `review_act`, `ingest_analysis` |
-| **Evidence** (Safe Stamper) | `evidence:read` / `evidence:write` | file and hash-only certificates, web captures, certified notifications and email, signed documents | `POST /evidence/files` ([certifyFile](https://api.safecreative.org/v3/docs/en#certifyFile)); upload purposes `evidence_file`, `signed_document_pdf`, `notification_attachment` (their content goes straight to Safe Stamper with `method: POST`); operation kinds `web_capture`, `file_certificate`, `signed_document`, `notification`; the `evidence.*` webhook types; the sandbox scenario `sandbox-insufficient-credits` |
+## Evidence (Safe Stamper)
 
-What to do meanwhile:
+Scopes `evidence:read` / `evidence:write`. A certificate proves that a file, a web page, a notification or a signature
+existed, was sent or was made at a moment; it does not prove that its content is true. Creating one consumes Evidence
+credits (`402 insufficient_credits` with `data.reason` `credits` or `storage`; `GET /evidence/quota` says how many are
+left). Safe Stamper down: `503 upstream_unavailable` with `Retry-After`.
 
-- Do not call planned operations in production code, and do not invent their fields: check
-  `https://api.safecreative.org/v3/openapi.yaml` (or the changelog, `https://api.safecreative.org/v3/docs/en/changelog`)
-  for when they become available.
-- `GET /me` lists in `sections` the sections enabled for the account (`iac`, `evidence`), and `GET /me/plan` shows the
-  Evidence credits when the account has them.
-- A hash-only Evidence certificate will take the fingerprints of the file (`file_name`, `size`, `sha256`, `sha1`):
-  [scripts/sc_hash.py](../scripts/sc_hash.py) `--json` prints exactly those.
-- Evidence certificates will consume Evidence credits (`402 insufficient_credits`); on the sandbox they will be free
-  and without probative value.
+| What | Operations |
+|---|---|
+| File certificate by hashes (the file never leaves your systems) | `POST /evidence/files` with `hashes` ([certifyFile](https://api.safecreative.org/v3/docs/en#certifyFile)); `python3 scripts/sc_hash.py --evidence FILE` prints the body |
+| File certificate with the file kept by Safe Stamper | upload with `purpose: evidence_file` ([uploads](uploads-and-operations.md)), then `POST /evidence/files` with `upload_id` |
+| What every certificate type shares | `GET /evidence/certificates` (filters `type`, `tag`, `department`, `created_from`, `created_to`, `q`, `api_key_id`, `client_id`), `GET|PATCH|DELETE /evidence/certificates/{code}`, `…/download?format=pdf|nom151|blockchain`, `…/content` |
+| Web capture | `POST /evidence/web-captures` → `202` + `Operation` `web_capture` (its `id` is the `job`); `GET /evidence/web-captures/{job}`; daily captures (`schedule`), `GET …/scheduled`, `DELETE …/scheduled/{schedule_id}`; proxies `GET …/proxies`, `PUT …/proxies/preferred` |
+| Certified navigation | `POST /evidence/navigations` → `launch_url` (a credential: hand it only to the person who will browse, before `expires_at`) |
+| Certified notification (email or SMS) | `POST /evidence/notifications`, `GET|PATCH|DELETE …/{code}`, `…/resend`, `…/close`, `…/certificate`, `…/attachment`, `…/certificate/download` |
+| Document for signature | `POST /evidence/signed-documents` (from `template` or `upload_id` with `purpose: signed_document_pdf`; `submit: true` sends it → `pending`), `GET|PATCH …/{code}`, `…/submit`, `…/close`, `…/content`, `…/certificate/download`, signatures (`PATCH|DELETE …/signatures/{signature_code}`, `POST …/resend`), templates (`GET|POST /evidence/signed-documents/templates`, `DELETE …/{template_id}`) |
+| Account | `GET /evidence/tags`, `GET /evidence/quota`, `PUT /evidence/quota/auto-recharge`, `GET /evidence/usage` |
+
+Notes:
+
+- `POST /evidence/files`, `/notifications` and `/signed-documents` answer `201` with the resource, or `202` with an
+  `Operation` (`file_certificate`, `notification`, `signed_document`) when Safe Stamper needs more time. Send an
+  `Idempotency-Key` with them and with `POST /evidence/web-captures`: a retry never certifies or sends twice.
+- `type=file` lists file certificates with and without the file kept; `type=hash` only the hash-only ones.
+- Follow-ups arrive as webhooks ([webhooks](webhooks.md)): `evidence.web_capture.completed|failed`,
+  `evidence.notification.*`, `evidence.signed_document.*`, `evidence.mail.*`, `evidence.certificate.created`,
+  `evidence.credits.warning|exhausted`.
+- Certificate PDFs and kept files are temporary `Download`s; do not print or share them unless asked.
+- On the sandbox Evidence runs in Safe Stamper's test mode ([sandbox](sandbox.md)): no credits, no probative value,
+  no SMS, mail to third parties only to the account holder.
+
+## Asset portfolio (planned)
+
+Scopes `assets:read` / `assets:write`, `trademarks:read`: assets, their documents and holders, people, alerts,
+reviews, valuation, reports, AI ingestion of documents, trademark procedures (read only). In the contract today:
+`GET /assets` ([listAssets](https://api.safecreative.org/v3/docs/en#listAssets)), the upload purposes `asset_document`
+and `ingest_document` and the operation kinds `report`, `review_act`, `ingest_analysis`. Do not call planned operations
+in production code and do not invent their fields: check `https://api.safecreative.org/v3/openapi.yaml` (or the
+changelog, `https://api.safecreative.org/v3/docs/en/changelog`).

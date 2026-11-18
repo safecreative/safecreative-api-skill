@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Fingerprints of a file for the Safe Creative API v3 (Python 3.8+, standard library only).
 
-Computes the SHA-1 and SHA-256 (and, on request, MD5) of the exact bytes of FILE (or of standard input with "-"), in
+Computes the SHA-1 and SHA-256 (and, on request, MD5 and SHA-512) of the exact bytes of FILE (or of standard input with "-"), in
 lowercase hexadecimal. Never "compute" a hash by reasoning: run this.
 
 Uses:
   * find out whether a file is already registered: GET /works?sha1=<sha1> (or md5=<md5>);
   * check that an upload received the right bytes: the `sha1` of GET /uploads/{upload_id} once `ready`;
-  * the `hashes` block of a hash-only Evidence certificate (planned): file_name, size, sha1, sha256.
+  * the `hashes` block of a hash-only Evidence certificate (POST /evidence/files): file_name, size, md5, sha1, sha256,
+    sha512, printed ready to paste with --evidence.
 
     python3 sc_hash.py song.mp3                 # sha1 and sha256, one per line
     python3 sc_hash.py --alg sha1 song.mp3      # only the SHA-1 hex, for GET /works?sha1=
     python3 sc_hash.py --json --md5 song.mp3    # {"file_name", "size", "sha1", "sha256", "md5"}
+    python3 sc_hash.py --evidence contract.pdf  # {"hashes": {"file_name", "size", "md5", "sha1", "sha256", "sha512"}}
 """
 import argparse
 import hashlib
@@ -19,7 +21,8 @@ import json
 import os
 import sys
 
-ALGORITHMS = ("sha1", "sha256", "md5")
+ALGORITHMS = ("sha1", "sha256", "md5", "sha512")
+EVIDENCE_ALGORITHMS = ("md5", "sha1", "sha256", "sha512")
 
 
 def fingerprints(stream, algorithms=("sha1", "sha256")):
@@ -44,8 +47,15 @@ def main(argv=None):
     parser.add_argument("--alg", choices=ALGORITHMS, help="print only this digest (hex)")
     parser.add_argument("--md5", action="store_true", help="also compute the MD5 (GET /works accepts md5=)")
     parser.add_argument("--json", action="store_true", help="print file_name, size and the digests as JSON")
+    parser.add_argument("--evidence", action="store_true",
+                        help='print the "hashes" body of POST /evidence/files (file_name, size, md5, sha1, sha256, sha512)')
     args = parser.parse_args(argv)
-    algorithms = (args.alg,) if args.alg else (("sha1", "sha256", "md5") if args.md5 else ("sha1", "sha256"))
+    if args.evidence:
+        algorithms = EVIDENCE_ALGORITHMS
+    elif args.alg:
+        algorithms = (args.alg,)
+    else:
+        algorithms = ("sha1", "sha256", "md5") if args.md5 else ("sha1", "sha256")
     try:
         if args.file == "-":
             digests, size = fingerprints(sys.stdin.buffer, algorithms)
@@ -55,7 +65,11 @@ def main(argv=None):
             name = os.path.basename(args.file)
     except OSError as e:
         sys.exit(f"sc_hash: {e}")
-    if args.json:
+    if args.evidence:
+        hashes = {"file_name": name, "size": size}
+        hashes.update({alg: digests[alg] for alg in EVIDENCE_ALGORITHMS})
+        print(json.dumps({"hashes": hashes}))
+    elif args.json:
         out = {"file_name": name, "size": size}
         out.update(digests)
         print(json.dumps(out))

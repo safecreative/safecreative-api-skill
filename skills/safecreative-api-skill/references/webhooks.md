@@ -40,10 +40,15 @@ Manage: `GET /webhooks`, `GET /webhooks/{webhook_id}`, `PATCH /webhooks/{webhook
 | `account.profile_updated` | `code`, `deleted` |
 | `oauth.grant_revoked` | a user revoked the authorization of your OAuth client (webhooks scoped to the client) |
 | `operation.completed`, `operation.failed` | any asynchronous operation ([operations](uploads-and-operations.md#asynchronous-operations)) |
+| `evidence.web_capture.completed`, `evidence.web_capture.failed` | the capture as in `GET /evidence/web-captures/{job}`, without `certificate.download`; each is sent once |
+| `evidence.notification.sent`, `.read`, `.answered`, `.rejected`, `.recipient_certificate` | the certified notification as in its `GET` |
+| `evidence.signed_document.signed`, `.rejected`, `.certificate_ready` | the document for signature as in its `GET` |
+| `evidence.mail.sent`, `.received` | the certificate of the certified email; `evidence.mail.error`: `reason` (`size_exceeded`, `not_processed`) |
+| `evidence.certificate.created` | the certificate as in `GET /evidence/certificates/{code}` |
+| `evidence.credits.warning`, `evidence.credits.exhausted` | the Evidence credits left |
 | `webhook.test` | test delivery |
 
-The `evidence.*` types in the contract belong to the Evidence section (planned). New types may be added: ignore the
-ones you do not know.
+New types may be added: ignore the ones you do not know.
 
 ## Delivery
 

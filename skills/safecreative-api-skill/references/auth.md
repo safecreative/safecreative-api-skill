@@ -47,7 +47,7 @@ filters with `api_key_id`. `sections` are the sections enabled for the account (
 | `works:read` / `works:write` | works, inscriptions, certificates, proofs, collections, clients |
 | `assets:read` / `assets:write` | the asset portfolio (planned) |
 | `trademarks:read` | trademark procedures, read only (planned) |
-| `evidence:read` / `evidence:write` | Safe Stamper evidence (planned) |
+| `evidence:read` / `evidence:write` | Safe Stamper evidence: certificates, web captures, navigations, certified notifications, signed documents, credits |
 
 `:write` includes `:read`. Missing scope: `403 insufficient_scope`. A section the account does not have:
 `403 section_not_enabled`. Keys are created with full access by default; a person can restrict them per section.
