@@ -9,7 +9,7 @@
 - There is no sign-up on the sandbox: the person creates a **sandbox key** (`sc_test_…`) in My account › API of their
   real account (`https://www.safecreative.org/settings/api`). The first one provisions a sandbox copy of the account
   (same user code, name and email; no password, there is no website there) with the **same plan** as production. The
-  key and its revocation are copied to the sandbox within moments; the console shows the state.
+  key and its revocation are copied to the sandbox within moments; My account › API shows the state.
 - In the same place, the owner can switch the **plan of the sandbox account** to try features of another plan before
   buying it. It does not touch production.
 - `GET /me` answers `environment: test`, and every response carries `X-SC-Environment: test`.
