@@ -77,7 +77,7 @@ and `operation.failed` ([webhooks](webhooks.md)). `status` is `pending` or `runn
 
 A failed operation carries `error.code`: `url_fetch_failed` (the file could not be fetched, or the account already
 registered the same content) or `proof_failed`. Other kinds in the contract (`web_capture`, `file_certificate`,
-`signed_document`, `notification`, `bulk_download`, `report`, `review_act`, `ingest_analysis`) belong to sections
+`signed_document`, `notification`, `report`, `review_act`, `ingest_analysis`) belong to sections
 that are planned.
 
 ## Downloads
