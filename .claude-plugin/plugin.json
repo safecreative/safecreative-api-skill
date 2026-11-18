@@ -7,8 +7,8 @@
     "name": "Safe Creative",
     "url": "https://www.safecreative.org"
   },
-  "homepage": "https://api.safecreative.org/v3/docs",
-  "documentationUrl": "https://api.safecreative.org/v3/docs/agents",
+  "homepage": "https://api.safecreative.org/v3/docs/en",
+  "documentationUrl": "https://api.safecreative.org/v3/docs/en/agents",
   "privacyPolicyUrl": "https://www.safecreative.org/en/privacy",
   "repository": "https://github.com/safecreative/safecreative-api-skill",
   "license": "Apache-2.0",

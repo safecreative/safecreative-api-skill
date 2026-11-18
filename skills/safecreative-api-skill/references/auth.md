@@ -21,7 +21,7 @@ Every request carries `Authorization: Bearer <credential>`. There are no anonymo
 - Develop and test with a `sc_test_` key on the sandbox ([sandbox](sandbox.md)); switching to production is a change
   of key and base URL.
 
-Check a key with `GET /me` ([getMe](https://api.safecreative.org/v3/docs#getMe)):
+Check a key with `GET /me` ([getMe](https://api.safecreative.org/v3/docs/en#getMe)):
 
 ```json
 {
@@ -78,7 +78,7 @@ For applications used by several Safe Creative users. Not needed to automate you
   grant_type=authorization_code&code=…&redirect_uri=…&client_id=scc_…&client_secret=scs_…&code_verifier=…
   ```
   → `access_token`, `token_type` (`Bearer`), `expires_in` (seconds), `refresh_token` and `scope`
-  ([oauthToken](https://api.safecreative.org/v3/docs#oauthToken)).
+  ([oauthToken](https://api.safecreative.org/v3/docs/en#oauthToken)).
 - **Refresh**: `grant_type=refresh_token` with `refresh_token`; the refresh token **rotates**: store the new one.
 - **Client credentials**: `grant_type=client_credentials`; the token acts on the client owner's account only if the
   client was approved with access to it, otherwise every operation that needs an account answers

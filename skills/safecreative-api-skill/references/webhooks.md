@@ -5,7 +5,7 @@ Instead of polling, subscribe an HTTPS endpoint to events. Managing webhooks nee
 
 ## Subscribe
 
-`POST /webhooks` ([createWebhook](https://api.safecreative.org/v3/docs#createWebhook)), with an `Idempotency-Key`:
+`POST /webhooks` ([createWebhook](https://api.safecreative.org/v3/docs/en#createWebhook)), with an `Idempotency-Key`:
 
 ```json
 {

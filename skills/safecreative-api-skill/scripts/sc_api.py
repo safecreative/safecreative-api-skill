@@ -237,7 +237,7 @@ def common_options(p):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="Minimal Safe Creative API v3 client (credential in SC_API_KEY).",
-                                epilog="Reference: https://api.safecreative.org/v3/docs")
+                                epilog="Reference: https://api.safecreative.org/v3/docs/en")
     sub = p.add_subparsers(dest="cmd", required=True)
     for method in ("get", "post", "put", "patch", "delete"):
         s = sub.add_parser(method, help=f"{method.upper()} PATH, relative to the base URL (/me, /works…)")

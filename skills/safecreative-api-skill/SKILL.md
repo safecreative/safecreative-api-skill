@@ -4,7 +4,7 @@ description: Uses and integrates the Safe Creative API v3 (api.safecreative.org/
 license: Apache-2.0
 metadata:
   publisher: Safe Creative S.L.
-  homepage: https://api.safecreative.org/v3/docs
+  homepage: https://api.safecreative.org/v3/docs/en
 ---
 
 # Safe Creative API v3
@@ -129,14 +129,14 @@ They send requests only to the Safe Creative API (and the upload URL it returns)
 
 ## Documentation
 
-- Reference: https://api.safecreative.org/v3/docs (deep links `#<operationId>`, e.g. `#registerWork`)
-- Guide: https://api.safecreative.org/v3/docs/guide (the migration from v2 and the page for agents are its last
+- Reference: https://api.safecreative.org/v3/docs/en (deep links `#<operationId>`, e.g. `#registerWork`)
+- Guide: https://api.safecreative.org/v3/docs/en/guide (the migration from v2 and the page for agents are its last
   sections)
-- Markdown, for agents: https://api.safecreative.org/v3/docs/guide.md?lang=en (the whole guide; `lang=es` in Spanish),
-  https://api.safecreative.org/v3/docs/agents.md, https://api.safecreative.org/v3/docs/errors.md and
-  https://api.safecreative.org/v3/docs/changelog.md; the index is https://api.safecreative.org/v3/docs/llms.txt
+- Markdown, for agents: https://api.safecreative.org/v3/docs/en/guide.md (the whole guide; `lang=es` in Spanish),
+  https://api.safecreative.org/v3/docs/en/agents.md, https://api.safecreative.org/v3/docs/en/errors.md and
+  https://api.safecreative.org/v3/docs/en/changelog.md; the index is https://api.safecreative.org/v3/docs/llms.txt
 - Contract: https://api.safecreative.org/v3/openapi.yaml (also `openapi.json`)
-- Errors: the `doc_url` of each error (for example https://api.safecreative.org/v3/docs#description/validation_error)
-  · Changelog: https://api.safecreative.org/v3/docs/changelog
+- Errors: the `doc_url` of each error (for example https://api.safecreative.org/v3/docs/en#description/validation_error)
+  · Changelog: https://api.safecreative.org/v3/docs/en/changelog
 
 An MCP server (`mcp.safecreative.org`) will come later; until then, call the API directly with these rules.

@@ -10,7 +10,7 @@ asked for it.
 
 | Certificate | `GET` (latest) | `POST` (new) |
 |---|---|---|
-| Registration (license and holders) | `GET /works/{code}/certificates/registration` ([getRegistrationCertificate](https://api.safecreative.org/v3/docs#getRegistrationCertificate)) | `POST /works/{code}/certificates/registration` ([createRegistrationCertificate](https://api.safecreative.org/v3/docs#createRegistrationCertificate)) |
+| Registration (license and holders) | `GET /works/{code}/certificates/registration` ([getRegistrationCertificate](https://api.safecreative.org/v3/docs/en#getRegistrationCertificate)) | `POST /works/{code}/certificates/registration` ([createRegistrationCertificate](https://api.safecreative.org/v3/docs/en#createRegistrationCertificate)) |
 | Creative process (needs creative pieces: `no_creative_pieces`) | `GET /works/{code}/certificates/creative-process` | `POST /works/{code}/certificates/creative-process` |
 | Blockchain anchoring (`no_blockchain_registration` until anchored) | `GET /works/{code}/certificates/blockchain` | `POST /works/{code}/certificates/blockchain` |
 | Certified publication (only the account that published: `not_publication_owner`) | `GET /works/{code}/certificates/publication` | `POST /works/{code}/certificates/publication` |
@@ -38,7 +38,7 @@ asked for it.
 These are the certificates made when the work (or the inscription) was registered, not new ones: every call returns
 the same PDF, as a `Download` (no `certificate_id` wrapper).
 
-- `GET /works/{code}/certificates/inscription` ([getInscriptionCertificate](https://api.safecreative.org/v3/docs#getInscriptionCertificate)).
+- `GET /works/{code}/certificates/inscription` ([getInscriptionCertificate](https://api.safecreative.org/v3/docs/en#getInscriptionCertificate)).
   Right after registering it may still be in the making: `409 state_conflict` with `certificate_not_available`; retry
   later or wait for the `work.certificate_ready` webhook. Asked in a language it is not kept in, it is generated once in
   that language and kept.
@@ -52,7 +52,7 @@ the same PDF, as a `Download` (no `certificate_id` wrapper).
 
 A proof package bundles certificates, evidence and guides of a registered work.
 
-1. `POST /works/{code}/proofs/registration` ([requestRegistrationProof](https://api.safecreative.org/v3/docs#requestRegistrationProof))
+1. `POST /works/{code}/proofs/registration` ([requestRegistrationProof](https://api.safecreative.org/v3/docs/en#requestRegistrationProof))
    or `POST /works/{code}/proofs/creative-process` (needs creative pieces), with an optional body
    `{ "email": "…" }` to also send it by email (then `work.proof_sent` is emitted; without it no email is sent).
    Answer: `202` with an `Operation` of kind `proof`, `running`.

@@ -108,7 +108,7 @@ def upload(client, path, purpose="work_file", content_type=None, interval=2, tim
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="Two-step upload to the Safe Creative API v3; prints the upload_id.",
-                                epilog="Reference: https://api.safecreative.org/v3/docs#createUpload")
+                                epilog="Reference: https://api.safecreative.org/v3/docs/en#createUpload")
     p.add_argument("file")
     p.add_argument("--purpose", choices=PURPOSES, default="work_file", help="what the upload is for (default work_file)")
     p.add_argument("--content-type", help="MIME type (guessed from the file name by default)")

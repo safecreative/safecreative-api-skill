@@ -15,7 +15,7 @@ and a public work is shown on its public page. Deleting a work is logical. Scope
 
 ## Register
 
-`POST /works` ([registerWork](https://api.safecreative.org/v3/docs#registerWork)) with an `Idempotency-Key`. Required:
+`POST /works` ([registerWork](https://api.safecreative.org/v3/docs/en#registerWork)) with an `Idempotency-Key`. Required:
 `title`, `work_type`, `license` and `file` (exactly one of `upload_id` or `url`). **Nothing is defaulted** from the
 account or from registration profiles: what you do not send stays empty, so ask the person for what matters (license,
 authorship, privacy) instead of guessing.
@@ -65,7 +65,7 @@ fetched), `payment_pending` (a registration by URL that needs a purchase: finali
 ### Pre-registration
 
 `finalize: false` creates the work as `pre_registered` with no time limit. Finish it with `POST /works/{code}/finalize`
-([finalizeWork](https://api.safecreative.org/v3/docs#finalizeWork)): `200` with the work, or `402` when a purchase is
+([finalizeWork](https://api.safecreative.org/v3/docs/en#finalizeWork)): `200` with the work, or `402` when a purchase is
 needed, or `409 state_conflict` when it is not pre-registered (`data.state`).
 
 ### Plan and payment
@@ -84,19 +84,19 @@ without the delegated registration service (`service_required`).
 
 ## Read, list, change, delete
 
-- `GET /works/{code}` ([getWork](https://api.safecreative.org/v3/docs#getWork)): the work with `file` (`file_name`,
+- `GET /works/{code}` ([getWork](https://api.safecreative.org/v3/docs/en#getWork)): the work with `file` (`file_name`,
   `size`, `sha1`, `md5`, `mime_type`), `inscriptions`, `metadata`, `declarations`, `thumbnail` (always resolves: the
   real thumbnail or the icon of the work type group), `preview_url` (with `allow_preview`), `registered_date`, `url`
   (public page) and `payment_url` while unpaid. Not found, deleted and not visible are the same `404`.
-- `GET /works` ([listWorks](https://api.safecreative.org/v3/docs#listWorks)): filters `state`, `work_type`, `q` (title,
+- `GET /works` ([listWorks](https://api.safecreative.org/v3/docs/en#listWorks)): filters `state`, `work_type`, `q` (title,
   code, excerpt, tags, file name), `department`, `api_key_id`, `client_id` (works created with that credential),
   `md5`, `sha1`; `sort` `created_at`, `-created_at` (default), `title`, `-title`; `limit` and `cursor`.
-- `PATCH /works/{code}` ([patchWork](https://api.safecreative.org/v3/docs#patchWork)): `title` (only before
+- `PATCH /works/{code}` ([patchWork](https://api.safecreative.org/v3/docs/en#patchWork)): `title` (only before
   registration), `excerpt`, `language`, `tags`, `public`, `allow_preview`, `department`; an empty string clears
   `excerpt`, `language` or `department`.
-- `DELETE /works/{code}` ([deleteWork](https://api.safecreative.org/v3/docs#deleteWork)): logical deletion; the work
+- `DELETE /works/{code}` ([deleteWork](https://api.safecreative.org/v3/docs/en#deleteWork)): logical deletion; the work
   answers `404` from then on. Confirm with the person first.
-- `GET /works/{code}/download` ([downloadWork](https://api.safecreative.org/v3/docs#downloadWork)): a temporary
+- `GET /works/{code}/download` ([downloadWork](https://api.safecreative.org/v3/docs/en#downloadWork)): a temporary
   `Download` of the original (only when the person wants the file).
 - Images: `GET /works/{code}/thumbnail`, `GET /works/{code}/preview` (`{ "url": … }`, `null` when there is none),
   `PUT /works/{code}/thumbnail` with `{ "upload_id": … }` (`purpose: work_thumbnail`) and
@@ -109,11 +109,11 @@ without the delegated registration service (`service_required`).
 - In `POST /works`: `inscriptions[]` with `subject` `account` (this account), `client` (`client` = a client `id`,
   [clients](public-collections-clients.md)) or `third_party` (`first_name`, `last_name`), `type` `authorship` or
   `rights`, and `percent`, `right` (`namespace:term`), `jurisdictions`, `end_date`.
-- `GET /works/{code}/inscriptions` ([listInscriptions](https://api.safecreative.org/v3/docs#listInscriptions)): each
+- `GET /works/{code}/inscriptions` ([listInscriptions](https://api.safecreative.org/v3/docs/en#listInscriptions)): each
   with `id`, `subject`, `type`, `percent`, `holder` (`code`, `name`: the user code for an account, the client `id`, no
   code for a third party), `state` (`pending`, `confirmed`, `rejected`) and `pending_request` while an invitation
   waits.
-- `POST /works/{code}/inscriptions` ([addInscription](https://api.safecreative.org/v3/docs#addInscription)): the same
+- `POST /works/{code}/inscriptions` ([addInscription](https://api.safecreative.org/v3/docs/en#addInscription)): the same
   plus **co-authorship by invitation**: `subject: other_account` with `email` (and `can_edit`); the invitation is
   emailed and stays `pending` until the other account accepts. Rights details also take `rights` (free text) and
   `begin_date`. A missing plan service is `403 plan_limit_reached` (`external_rights`, `delegated_registration`,
@@ -136,7 +136,7 @@ Three declarations with history, never applied by default (the API only declares
 | `ai_training` | `disallowed`, `with_licensing`, `allowed` |
 
 - In `POST /works` (`declarations`) or later with `PUT /works/{code}/declarations`
-  ([setWorkDeclarations](https://api.safecreative.org/v3/docs#setWorkDeclarations)): only the declarations present
+  ([setWorkDeclarations](https://api.safecreative.org/v3/docs/en#setWorkDeclarations)): only the declarations present
   change; each change is kept with the declarant and date. Legacy values `ia` and `mixed` may appear in reads with
   `deprecated: true` and are rejected in writes.
 - `GET /works/{code}/declarations` (current, with `label_url` and `public_url`) and

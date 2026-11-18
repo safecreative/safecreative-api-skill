@@ -10,7 +10,7 @@ Every error (except the OAuth endpoints, see [auth](auth.md)) is:
     "code": "validation_error",
     "message": "The title is required.",
     "retryable": false,
-    "doc_url": "https://api.safecreative.org/v3/docs#description/validation_error",
+    "doc_url": "https://api.safecreative.org/v3/docs/en#description/validation_error",
     "request_id": "req_7f3a2c9e10b4",
     "errors": [ { "field": "title", "message": "…" } ],
     "data": { }
@@ -81,11 +81,11 @@ Three layers:
    `RateLimit-Reset` (seconds to the next minute) on every response; over it, `429 rate_limited` with
    `Retry-After`.
 2. **Daily volume per account and section** (reads and writes per UTC day): `429 api_quota_exceeded` with
-   `Retry-After` until 00:00 UTC. `GET /me/limits` ([getMyLimits](https://api.safecreative.org/v3/docs#getMyLimits))
+   `Retry-After` until 00:00 UTC. `GET /me/limits` ([getMyLimits](https://api.safecreative.org/v3/docs/en#getMyLimits))
    shows `requests_per_minute` and, per section, `reads_per_day`, `writes_per_day`, `reads_today`, `writes_today`
    and `resets_at`. `GET /me/usage` gives the daily usage per credential and operation.
 3. **Business quotas of the plan** (registrations, storage, credits): `403 plan_limit_reached`,
-   `402 insufficient_credits`. `GET /me/plan` ([getMyPlan](https://api.safecreative.org/v3/docs#getMyPlan)) shows
+   `402 insufficient_credits`. `GET /me/plan` ([getMyPlan](https://api.safecreative.org/v3/docs/en#getMyPlan)) shows
    free registrations used and left, the daily cap, storage and credits.
 
 Rules: honour `Retry-After` (seconds); otherwise back off exponentially with jitter (1, 2, 4… up to 30 s). Never retry
@@ -95,9 +95,9 @@ task: report it.
 ## Idempotency
 
 `Idempotency-Key` header (a UUID; 1–64 visible ASCII characters) on the creating operations that accept it:
-`POST /works` ([registerWork](https://api.safecreative.org/v3/docs#registerWork)),
-`POST /works/{code}/ai-requests` ([createWorkAiRequest](https://api.safecreative.org/v3/docs#createWorkAiRequest))
-and `POST /webhooks` ([createWebhook](https://api.safecreative.org/v3/docs#createWebhook)).
+`POST /works` ([registerWork](https://api.safecreative.org/v3/docs/en#registerWork)),
+`POST /works/{code}/ai-requests` ([createWorkAiRequest](https://api.safecreative.org/v3/docs/en#createWorkAiRequest))
+and `POST /webhooks` ([createWebhook](https://api.safecreative.org/v3/docs/en#createWebhook)).
 
 - Generate the key **once per intended creation** and persist it before sending. On a timeout, a network error, a
   `429` or a `5xx`, repeat the request **with the same key and the same body**: within 24 hours you get the original

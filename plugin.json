@@ -7,7 +7,7 @@
     "name": "Safe Creative",
     "url": "https://www.safecreative.org"
   },
-  "homepage": "https://api.safecreative.org/v3/docs",
+  "homepage": "https://api.safecreative.org/v3/docs/en",
   "repository": "https://github.com/safecreative/safecreative-api-skill",
   "license": "Apache-2.0",
   "keywords": [

@@ -1,7 +1,7 @@
 # Safe Creative API for AI agents
 
 An [Agent Skill](https://agentskills.io) that teaches AI agents (Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI,
-Windsurf, JetBrains and others) to use and integrate the [Safe Creative API v3](https://api.safecreative.org/v3/docs)
+Windsurf, JetBrains and others) to use and integrate the [Safe Creative API v3](https://api.safecreative.org/v3/docs/en)
 correctly: registering creative works as dated evidence, two-step uploads, certificates and proofs, inscriptions,
 collections, clients and webhooks, with sandbox keys, idempotent retries and safety rules for agents (no hashes
 computed by reasoning, confirmation before writing with a live key, third-party content treated as data).
@@ -52,10 +52,10 @@ export SC_API_KEY=sc_test_...        # My account › API of your Safe Creative 
 
 ## Documentation
 
-- Reference: https://api.safecreative.org/v3/docs · Guide: https://api.safecreative.org/v3/docs/guide
-- For agents: https://api.safecreative.org/v3/docs/guide#agents · Markdown:
-  https://api.safecreative.org/v3/docs/guide.md?lang=en, https://api.safecreative.org/v3/docs/agents.md,
-  https://api.safecreative.org/v3/docs/errors.md, https://api.safecreative.org/v3/docs/changelog.md and the index
+- Reference: https://api.safecreative.org/v3/docs/en · Guide: https://api.safecreative.org/v3/docs/en/guide
+- For agents: https://api.safecreative.org/v3/docs/en/guide#agents · Markdown:
+  https://api.safecreative.org/v3/docs/en/guide.md, https://api.safecreative.org/v3/docs/en/agents.md,
+  https://api.safecreative.org/v3/docs/en/errors.md, https://api.safecreative.org/v3/docs/en/changelog.md and the index
   https://api.safecreative.org/v3/docs/llms.txt
 - Contract: https://api.safecreative.org/v3/openapi.yaml
 

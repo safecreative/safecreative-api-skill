@@ -5,7 +5,7 @@
 Files never travel inside an API call: they are uploaded first and referenced by `upload_id`.
 [scripts/sc_upload.py](../scripts/sc_upload.py) does the three steps and prints the `upload_id`.
 
-**1. Create the upload** — `POST /uploads` ([createUpload](https://api.safecreative.org/v3/docs#createUpload)):
+**1. Create the upload** — `POST /uploads` ([createUpload](https://api.safecreative.org/v3/docs/en#createUpload)):
 
 ```json
 { "file_name": "song.mp3", "size": 4718592, "content_type": "audio/mpeg", "purpose": "work_file" }
@@ -31,12 +31,12 @@ of the section of the `purpose`), `501 not_implemented` (a `purpose` not availab
 
 **2. Send the content** to `upload_url` **exactly as given** (it may carry signed query parameters), **without
 `Authorization`**: the single-use URL is the credential. With `method: PUT`, the raw bytes with `Content-Length`
-([putUploadContent](https://api.safecreative.org/v3/docs#putUploadContent)); with `method: POST`, a
+([putUploadContent](https://api.safecreative.org/v3/docs/en#putUploadContent)); with `method: POST`, a
 `multipart/form-data` body with the file in `file_field` and nothing else. The upload server is outside the CDN and
 accepts large files up to `max_size`. The content must arrive within one hour of step 1 and the URL works once
 (`401 invalid_key` afterwards). Answer: `{ "upload_id": "…", "state": "processing", "sha1": "…", "size": … }`.
 
-**3. Wait until ready** — poll `GET /uploads/{upload_id}` ([getUpload](https://api.safecreative.org/v3/docs#getUpload))
+**3. Wait until ready** — poll `GET /uploads/{upload_id}` ([getUpload](https://api.safecreative.org/v3/docs/en#getUpload))
 every few seconds: `state` goes `waiting_content` → `processing` → `ready` (or `failed`, with `error`, or `expired`).
 Once `ready`, check that its `sha1` is the SHA-1 of your file ([scripts/sc_hash.py](../scripts/sc_hash.py)) and
 reference the `upload_id` **once, within 24 hours**, from the operation of its purpose. Only the account that
@@ -62,7 +62,7 @@ Heavy work answers `202` with an `Operation`:
 { "id": "op_Vb81kQz3RtYp", "kind": "url_fetch", "status": "pending", "created_at": "2026-11-13T09:20:00Z" }
 ```
 
-Follow it with `GET /operations/{operation_id}` ([getOperation](https://api.safecreative.org/v3/docs#getOperation))
+Follow it with `GET /operations/{operation_id}` ([getOperation](https://api.safecreative.org/v3/docs/en#getOperation))
 every few seconds (`python3 scripts/sc_api.py wait-operation op_…`), or subscribe a webhook to `operation.completed`
 and `operation.failed` ([webhooks](webhooks.md)). `status` is `pending` or `running` (it changes), then `done` or
 `failed` (final). Operations are kept for 48 hours and only the account that started one sees it.
