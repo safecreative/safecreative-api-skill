@@ -45,7 +45,7 @@ filters with `api_key_id`. `sections` are the sections enabled for the account (
 | `account:read` (always granted) / `account:write` | `GET /me`, limits, usage, profile, invoices, departments, operators; webhooks (`account:write` to manage them and the profile) |
 | `catalog:read` (always granted) | catalogs and the public queries (`GET /public/works`…) |
 | `works:read` / `works:write` | works, inscriptions, certificates, proofs, collections, clients |
-| `assets:read` / `assets:write` | the asset portfolio (planned) |
+| `assets:read` / `assets:write` | the intangible assets (planned) |
 | `trademarks:read` | trademark procedures, read only (planned) |
 | `evidence:read` / `evidence:write` | Safe Stamper evidence: certificates, web captures, navigations, certified notifications, signed documents, credits |
 

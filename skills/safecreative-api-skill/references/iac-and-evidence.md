@@ -1,8 +1,8 @@
-# Evidence, and the Asset portfolio (planned)
+# Evidence, and the Intangible assets (planned)
 
 The API covers three sections of Safe Creative. **Intellectual Property** (works, collections, clients, public
 queries), **Evidence** (Safe Stamper) and the common part (account, catalogs, uploads, operations, webhooks, OAuth) are
-available. The **Asset portfolio** is published in the contract as planned (`x-sc-status: planned`): its operations
+available. The **Intangible assets** section is published in the contract as planned (`x-sc-status: planned`): its operations
 answer `501 not_implemented` until it arrives.
 
 ## Evidence (Safe Stamper)
@@ -36,7 +36,7 @@ Notes:
 - On the sandbox Evidence runs in Safe Stamper's test mode ([sandbox](sandbox.md)): no credits, no probative value,
   no SMS, mail to third parties only to the account holder.
 
-## Asset portfolio (planned)
+## Intangible assets (planned)
 
 Scopes `assets:read` / `assets:write`, `trademarks:read`: assets, their documents and holders, people, alerts,
 reviews, valuation, reports, AI ingestion of documents, trademark procedures (read only). In the contract today:
