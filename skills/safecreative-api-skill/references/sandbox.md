@@ -25,7 +25,7 @@
 | AI credits | fictitious and never spent |
 | Email | never reaches third parties: only addresses of sandbox accounts receive mail, with `[SANDBOX]` in the subject |
 | Webhooks | real deliveries to the endpoints you subscribe with the sandbox key |
-| Evidence | Safe Stamper's test mode: no credits, PDFs marked «SANDBOX – SIN VALIDEZ» without qualified seal, NOM-151 or blockchain, no SMS, mail to third parties only when they are the account holder; `GET /evidence/usage` and signature template changes answer `501 not_implemented` |
+| Evidence | Safe Stamper's test mode: no credits, PDFs marked «SANDBOX – SIN VALIDEZ» without qualified seal, NOM-151 or blockchain, no SMS, mail to third parties only when they are the account holder |
 | Public queries | `GET /public/works/{code}` answers from the sandbox data; nothing is indexable |
 | Data | ephemeral: works older than 90 days are deleted, and so are accounts with no activity (no sandbox key created or used) for 90 days; the next sandbox key provisions the account again |
 

@@ -9,8 +9,8 @@ answer `501 not_implemented` until it arrives.
 
 Scopes `evidence:read` / `evidence:write`. A certificate proves that a file, a web page, a notification or a signature
 existed, was sent or was made at a moment; it does not prove that its content is true. Creating one consumes Evidence
-credits (`402 insufficient_credits` with `data.reason` `credits` or `storage`; `GET /evidence/quota` says how many are
-left). Safe Stamper down: `503 upstream_unavailable` with `Retry-After`.
+credits (`402 insufficient_credits` with `data.reason` `credits` or `storage`; the `evidence` block of `GET /me/plan` says how
+many are left). Safe Stamper down: `503 upstream_unavailable` with `Retry-After`.
 
 | What | Operations |
 |---|---|
@@ -20,8 +20,8 @@ left). Safe Stamper down: `503 upstream_unavailable` with `Retry-After`.
 | Web capture | `POST /evidence/web-captures` → `202` + `Operation` `web_capture` (its `id` is the `job`); `GET /evidence/web-captures/{job}`; daily captures (`schedule`), `GET …/scheduled`, `DELETE …/scheduled/{schedule_id}`; proxies `GET …/proxies`, `PUT …/proxies/preferred` |
 | Certified navigation | `POST /evidence/navigations` → `launch_url` (a credential: hand it only to the person who will browse, before `expires_at`) |
 | Certified notification (email or SMS) | `POST /evidence/notifications`, `GET|PATCH|DELETE …/{code}`, `…/resend`, `…/close`, `…/certificate`, `…/attachment`, `…/certificate/download` |
-| Document for signature | `POST /evidence/signed-documents` (from `template` or `upload_id` with `purpose: signed_document_pdf`; `submit: true` sends it → `pending`), `GET|PATCH …/{code}`, `…/submit`, `…/close`, `…/content`, `…/certificate/download`, signatures (`PATCH|DELETE …/signatures/{signature_code}`, `POST …/resend`), templates (`GET|POST /evidence/signed-documents/templates`, `DELETE …/{template_id}`) |
-| Account | `GET /evidence/tags`, `GET /evidence/quota`, `PUT /evidence/quota/auto-recharge`, `GET /evidence/usage` |
+| Document for signature | `POST /evidence/signed-documents` (from an `upload_id` with `purpose: signed_document_pdf`; `submit: true` sends it → `pending`), `GET|PATCH …/{code}`, `…/submit`, `…/close`, `…/content`, `…/certificate/download`, signatures (`PATCH|DELETE …/signatures/{signature_code}`, `POST …/resend`) |
+| Account | `GET /evidence/tags` (credits: the `evidence` block of `GET /me/plan`) |
 
 Notes:
 
