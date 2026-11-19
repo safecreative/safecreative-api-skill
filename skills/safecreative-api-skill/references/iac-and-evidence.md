@@ -20,7 +20,7 @@ many are left). Safe Stamper down: `503 upstream_unavailable` with `Retry-After`
 | Web capture | `POST /evidence/web-captures` → `202` + `Operation` `web_capture` (its `id` is the `job`); `GET /evidence/web-captures/{job}`; daily captures (`schedule`), `GET …/scheduled`, `DELETE …/scheduled/{schedule_id}`; proxies `GET …/proxies`, `PUT …/proxies/preferred` |
 | Certified navigation | `POST /evidence/navigations` → `launch_url` (a credential: hand it only to the person who will browse, before `expires_at`) |
 | Certified notification (email or SMS) | `POST /evidence/notifications`, `GET|PATCH|DELETE …/{code}`, `…/resend`, `…/close`, `…/certificate`, `…/attachment`, `…/certificate/download` |
-| Document for signature | `POST /evidence/signed-documents` (from an `upload_id` with `purpose: signed_document_pdf`; `submit: true` sends it → `pending`), `GET|PATCH …/{code}`, `…/submit`, `…/close`, `…/content`, `…/certificate/download`, signatures (`PATCH|DELETE …/signatures/{signature_code}`, `POST …/resend`) |
+| Document for signature | `POST /evidence/signed-documents` (from an `upload_id` with `purpose: signed_document_pdf`; `submit: true` sends it → `pending`), `GET|PATCH …/{code}`, `…/submit` (optionally with `signature_positions`: per signer, page or `all`, box in millimetres from the top-left corner, rotation 0/90/180/270), `…/close`, `…/content`, `…/certificate/download`, signatures (`PATCH|DELETE …/signatures/{signature_code}`, `POST …/resend`) |
 | Account | `GET /evidence/tags` (credits: the `evidence` block of `GET /me/plan`) |
 
 Notes:
