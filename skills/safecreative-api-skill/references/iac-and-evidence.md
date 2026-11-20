@@ -39,8 +39,8 @@ Notes:
 ## Intangible assets (planned)
 
 Scopes `assets:read` / `assets:write`, `trademarks:read`: assets, their documents and holders, people, alerts,
-reviews, valuation, reports, AI ingestion of documents, trademark procedures (read only). In the contract today:
-`GET /assets` ([listAssets](https://api.safecreative.org/v3/docs/en#listAssets)), the upload purposes `asset_document`
-and `ingest_document` and the operation kinds `report`, `review_act`, `ingest_analysis`. Do not call planned operations
+reviews, valuation, reports, trademark procedures (read only). In the contract today:
+`GET /assets` ([listAssets](https://api.safecreative.org/v3/docs/en#listAssets)), the upload purpose `asset_document`
+and the operation kinds `report`, `review_act`. Do not call planned operations
 in production code and do not invent their fields: check `https://api.safecreative.org/v3/openapi.yaml` (or the
 changelog, `https://api.safecreative.org/v3/docs/en/changelog`).

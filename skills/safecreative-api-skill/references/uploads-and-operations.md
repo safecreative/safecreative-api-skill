@@ -50,7 +50,7 @@ created the upload sees it.
 | `work_attachment` | `POST /works/{code}/attachments` |
 | `collection_image` | `PUT /collections/{code}/image` |
 | `client_image` | `PUT /clients/{client_id}/image` |
-| `asset_document`, `ingest_document` | the intangible assets (planned) |
+| `asset_document` | the intangible assets (planned) |
 | `evidence_file` | `POST /evidence/files` (`upload_id`): the file is kept by Safe Stamper |
 | `signed_document_pdf` | `POST /evidence/signed-documents` (`upload_id`) |
 | `notification_attachment` | `POST /evidence/notifications` (`attachments`) |
@@ -88,8 +88,8 @@ and `operation.failed` ([webhooks](webhooks.md)). `status` is `pending` or `runn
 
 A failed operation carries `error.code`: `url_fetch_failed` (the file could not be fetched, or the account already
 registered the same content), `proof_failed`, `ai_request_failed`, `ai_request_cancelled`, `file_certificate_failed`,
-`web_capture_failed`, `notification_failed` or `signed_document_failed`. The kinds `report`, `review_act` and
-`ingest_analysis` belong to the Intangible assets section, which is planned.
+`web_capture_failed`, `notification_failed` or `signed_document_failed`. The kinds `report` and `review_act` belong
+to the Intangible assets section, which is planned.
 
 ## Downloads
 
