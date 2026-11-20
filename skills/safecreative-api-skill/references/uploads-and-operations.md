@@ -88,8 +88,9 @@ and `operation.failed` ([webhooks](webhooks.md)). `status` is `pending` or `runn
 
 A failed operation carries `error.code`: `url_fetch_failed` (the file could not be fetched, or the account already
 registered the same content), `proof_failed`, `ai_request_failed`, `ai_request_cancelled`, `file_certificate_failed`,
-`web_capture_failed`, `notification_failed` or `signed_document_failed`. The kinds `report` and `review_act` belong
-to the Intangible assets section, which is planned.
+`web_capture_failed`, `notification_failed` or `signed_document_failed`. The kinds `portfolio_report`, `review_act`
+and `secret_act` belong to the Intangible assets section, which is planned; their failures are `portfolio_report_failed`,
+`review_act_failed`, `secret_act_failed`, `insufficient_credits` and `access_denied`.
 
 ## Downloads
 

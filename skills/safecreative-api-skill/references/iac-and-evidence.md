@@ -41,6 +41,6 @@ Notes:
 Scopes `assets:read` / `assets:write`, `trademarks:read`: assets, their documents and holders, people, alerts,
 reviews, valuation, reports, trademark procedures (read only). In the contract today:
 `GET /assets` ([listAssets](https://api.safecreative.org/v3/docs/en#listAssets)), the upload purpose `asset_document`
-and the operation kinds `report`, `review_act`. Do not call planned operations
+and the operation kinds `portfolio_report`, `review_act`, `secret_act`. Do not call planned operations
 in production code and do not invent their fields: check `https://api.safecreative.org/v3/openapi.yaml` (or the
 changelog, `https://api.safecreative.org/v3/docs/en/changelog`).
