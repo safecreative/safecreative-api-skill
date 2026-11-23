@@ -96,7 +96,7 @@ declarations are true. Do not write code, comments or messages that claim otherw
 | `plan_limit_reached` | 403 | No | `data.reason`: `service_required`, `quota_exceeded`, `subscription_required`, `no_active_services` |
 | `insufficient_scope`, `forbidden`, `section_not_enabled`, `no_account_context` | 403 | No | Scope, visibility, plan section |
 | `not_found` | 404 | No | Absent, deleted or not visible (same answer) |
-| `state_conflict`, `conflict`, `idempotency_conflict`, `zk_required` | 409 | No | Read `data.reason` |
+| `state_conflict`, `conflict`, `idempotency_conflict` | 409 | No | Read `data.reason` |
 | `rate_limited` | 429 | After `Retry-After` | Slow down |
 | `api_quota_exceeded` | 429 | At 00:00 UTC | Report it |
 | `internal`, `temporarily_unavailable`, `upstream_unavailable` | 5xx | Yes, with backoff / `Retry-After` | Quote `request_id` |

@@ -51,6 +51,7 @@ created the upload sees it.
 | `collection_image` | `PUT /collections/{code}/image` |
 | `client_image` | `PUT /clients/{client_id}/image` |
 | `asset_document` | the intangible assets (planned) |
+| `asset_image` | the logo of a trademark asset (planned) |
 | `evidence_file` | `POST /evidence/files` (`upload_id`): the file is kept by Safe Stamper |
 | `signed_document_pdf` | `POST /evidence/signed-documents` (`upload_id`) |
 | `notification_attachment` | `POST /evidence/notifications` (`attachments`) |

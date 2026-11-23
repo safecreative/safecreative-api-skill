@@ -39,7 +39,6 @@ Every error (except the OAuth endpoints, see [auth](auth.md)) is:
 | `method_not_allowed`, `not_acceptable` | 405, 406 | No | Wrong method or `Accept` |
 | `conflict`, `state_conflict` | 409 | No | Already exists / wrong state: read `data.reason` and `data.state` |
 | `idempotency_conflict` | 409 | No | The `Idempotency-Key` was used with another request, or the first is still running (`data.reason`) |
-| `zk_required` | 409 | No | The account only allows zero-knowledge registration, which the API does not support |
 | `payload_too_large`, `unsupported_media_type` | 413, 415 | No | Size (`data.max_size`) or type not accepted for the upload `purpose` |
 | `rate_limited` | 429 | Yes, after `Retry-After` | Too many requests per minute for this credential |
 | `api_quota_exceeded` | 429 | At 00:00 UTC | Daily quota of the section used up: stop and tell the person |

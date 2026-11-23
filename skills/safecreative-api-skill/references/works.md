@@ -50,7 +50,7 @@ Answers:
   the background): follow it until `done`; `result.work.code` is the work. If the account already registered the same
   content, the operation fails with `url_fetch_failed` and the webhook `work.url_fetch_failed` says
   `already_registered`.
-- `402 payment_required`, `403 plan_limit_reached`, `409 zk_required`, `409 idempotency_conflict`: see below and
+- `402 payment_required`, `403 plan_limit_reached`, `409 idempotency_conflict`: see below and
   [limits and errors](limits-and-errors.md).
 
 With an operator's key the work is recorded as handled by that operator, and `department` must be one where it can
