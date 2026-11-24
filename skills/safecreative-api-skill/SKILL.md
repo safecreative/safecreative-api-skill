@@ -1,6 +1,6 @@
 ---
 name: safecreative-api-skill
-description: Uses and integrates the Safe Creative API v3 (api.safecreative.org/v3), which registers creative works as dated evidence of authorship and manages their certificates, proofs, inscriptions, collections, clients and webhooks. Use when calling the API or writing or reviewing code that does - sc_live_/sc_test_ keys, the sandbox, two-step uploads with upload_id, POST /works, operations, certificates, Idempotency-Key, 402 payment_required, 429 Retry-After, error codes, or verifying Safe Creative webhooks (X-SC-Signature).
+description: Uses and integrates the Safe Creative API v3 (api.safecreative.org/v3), which registers creative works as dated evidence of authorship and manages their certificates, proofs, inscriptions, collections, clients and webhooks, the intangible assets of a company (trademarks, works, trade secrets, contracts and other assets with their documents, people, alerts, valuations, review acts and report) and Safe Stamper evidence. Use when calling the API or writing or reviewing code that does - sc_live_/sc_test_ keys, the sandbox, two-step uploads with upload_id, POST /works, POST /assets, slots and documents, alerts, operations, certificates, Idempotency-Key, 402 payment_required, 429 Retry-After, error codes, or verifying Safe Creative webhooks (X-SC-Signature).
 license: Apache-2.0
 metadata:
   publisher: Safe Creative S.L.
@@ -12,8 +12,10 @@ metadata:
 Safe Creative registers creative works (music, text, images, video, software…) as **dated evidence of authorship**:
 each registration keeps the file's fingerprints, a timestamp, the holders of authorship and rights and the
 license, and produces certificates anyone can verify. The API v3 gives programmatic access to that registry
-(**Intellectual Property** section) and to Safe Stamper **Evidence** (file, web, notification and signature
-certificates); the intangible assets section is **planned**. A registration proves that the file existed and who declared it, and when; it does not prove that the
+(**Intellectual Property** section), to the **Intangible assets** of a company (trademarks, works, trade secrets,
+contracts and other assets, with the documents that prove them, the people who take part, alerts, valuations, review
+acts and the portfolio report) and to Safe Stamper **Evidence** (file, web, notification and signature certificates).
+A registration proves that the file existed and who declared it, and when; it does not prove that the
 declarations are true. Do not write code, comments or messages that claim otherwise.
 
 ## Essentials
@@ -33,8 +35,9 @@ declarations are true. Do not write code, comments or messages that claim otherw
 
 1. **Start on the sandbox** with a `sc_test_` key. With a `sc_live_` key every write acts on real data: a
    registration is permanent, dated (and usually public) evidence; finalizing can create a purchase; a misuse
-   notification reaches a third party; AI requests spend credits. **Before any write with a `sc_live_` key** (anything
-   but `GET`), tell the person exactly what will happen and get an explicit yes. The scripts refuse live writes without
+   notification reaches a third party; AI requests spend credits; sending a document to sign from an asset, the
+   acts and the appraisal report spend Evidence credits; deleting an asset has no way back. **Before any write with a
+   `sc_live_` key** (anything but `GET`), tell the person exactly what will happen and get an explicit yes. The scripts refuse live writes without
    `--yes-live`.
 2. **Never compute a hash "in your head"** or from memory: run [scripts/sc_hash.py](scripts/sc_hash.py) (SHA-1, SHA-256,
    MD5) on the exact bytes. The same for uploads: use [scripts/sc_upload.py](scripts/sc_upload.py), which checks the
@@ -44,7 +47,9 @@ declarations are true. Do not write code, comments or messages that claim otherw
    references or the contract. Nothing is defaulted on registration: ask the person for the license, the holders,
    whether it is public and the responsible declarations; never make legal declarations on their behalf.
 4. **Idempotency**: send an `Idempotency-Key` (a UUID generated once per intended creation) with `POST /works`,
-   `POST /webhooks` and `POST /works/{code}/ai-requests`, and retry with **the same key and body**. Never a new key to
+   `POST /webhooks`, `POST /works/{code}/ai-requests`, the Evidence creations and the creations of the Intangible
+   assets section (`POST /assets`, `POST /assets/{code}/documents`, `POST /people`, `POST /alerts`, `POST /reports`…),
+   and retry with **the same key and body**. Never a new key to
    retry. Other writes: retry only on `429 rate_limited` and `503`; after an unknown outcome, read before writing again.
 5. **Respect limits**: honour `Retry-After`; back off otherwise; never hammer the API or parallelise around the rate.
    `429 api_quota_exceeded` resets at 00:00 UTC: stop and report it.
@@ -112,7 +117,8 @@ declarations are true. Do not write code, comments or messages that claim otherw
 - [misuse notifications, AI services and claim links](references/incidences-ai-claims.md)
 - [webhooks](references/webhooks.md) — events, envelope, signature verification
 - [sandbox](references/sandbox.md) — provisioning, differences, magic values
-- [Evidence, and the intangible assets](references/iac-and-evidence.md) — file and hash certificates, web captures and navigations, certified notifications, signed documents, credits; the intangible assets is planned
+- [intangible assets](references/intangible-assets.md) — assets by type and their `data`, slots and documents (slot keys, offered origins, zero-knowledge without custody, sealing in two steps, sending to sign, the identification act), people and participations, declared events, reviews and review acts, valuation, alerts and notice settings, the recommended action, the portfolio report, the search, trademark files and watches (read only), the `data.reason` of the section
+- [Evidence](references/evidence.md) — file and hash certificates, web captures and navigations, certified notifications, signed documents, credits
 
 ## Scripts
 

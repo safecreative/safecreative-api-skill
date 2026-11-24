@@ -36,7 +36,7 @@ from sc_api import USER_AGENT, ApiError, Client, LiveWriteRefused  # noqa: E402
 from sc_hash import file_fingerprints  # noqa: E402
 
 PURPOSES = ["work_file", "work_thumbnail", "work_attachment", "collection_image", "client_image",
-            "asset_document", "evidence_file", "signed_document_pdf", "notification_attachment"]
+            "asset_document", "asset_image", "evidence_file", "signed_document_pdf", "notification_attachment"]
 FINAL_STATES = ("ready", "consumed", "failed", "expired")
 
 

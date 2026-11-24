@@ -26,6 +26,7 @@
 | Email | never reaches third parties: only addresses of sandbox accounts receive mail, with `[SANDBOX]` in the subject |
 | Webhooks | real deliveries to the endpoints you subscribe with the sandbox key |
 | Evidence | Safe Stamper's test mode: no credits, PDFs marked «SANDBOX – SIN VALIDEZ» without qualified seal, NOM-151 or blockchain, no SMS, mail to third parties only when they are the account holder |
+| Intangible assets | the whole section with your own data; what it seals in Safe Stamper (documents sent to sign, the identification act, the appraisal report, review acts) runs in test mode and spends nothing |
 | Public queries | `GET /public/works/{code}` answers from the sandbox data; nothing is indexable |
 | Data | ephemeral: works older than 90 days are deleted, and so are accounts with no activity (no sandbox key created or used) for 90 days; the next sandbox key provisions the account again |
 
@@ -45,6 +46,7 @@ paths that depend on state. On production they are ordinary input. One format ev
 | `sandbox-insufficient-credits` | file name of `POST /evidence/files` (prefix), or the last segment of the path of `url` in `POST /evidence/web-captures` | `402 insufficient_credits` | available |
 | `sandbox-timeout` | `url` of `POST /evidence/web-captures` (contains) | the operation ends in `failed` (`web_capture_failed`) and `evidence.web_capture.failed` is emitted | available |
 | `sandbox-rejected@sandbox.safecreative.org` | `recipient.email` of `POST /evidence/notifications` | nothing is sent: `201` with the notification already `rejected`, and `evidence.notification.rejected` is emitted | available |
+| `sandbox-quota-exceeded` | `name` of `POST /assets` (prefix) | `403 plan_limit_reached` (`data.reason: quota_exceeded`, `data.scenario`) | available |
 
 Examples:
 

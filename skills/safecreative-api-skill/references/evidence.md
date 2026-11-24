@@ -1,11 +1,4 @@
-# Evidence, and the Intangible assets (planned)
-
-The API covers three sections of Safe Creative. **Intellectual Property** (works, collections, clients, public
-queries), **Evidence** (Safe Stamper) and the common part (account, catalogs, uploads, operations, webhooks, OAuth) are
-available. The **Intangible assets** section is published in the contract as planned (`x-sc-status: planned`): its operations
-answer `501 not_implemented` until it arrives.
-
-## Evidence (Safe Stamper)
+# Evidence (Safe Stamper)
 
 Scopes `evidence:read` / `evidence:write`. A certificate proves that a file, a web page, a notification or a signature
 existed, was sent or was made at a moment; it does not prove that its content is true. Creating one consumes Evidence
@@ -35,12 +28,6 @@ Notes:
 - Certificate PDFs and kept files are temporary `Download`s; do not print or share them unless asked.
 - On the sandbox Evidence runs in Safe Stamper's test mode ([sandbox](sandbox.md)): no credits, no probative value,
   no SMS, mail to third parties only to the account holder.
-
-## Intangible assets (planned)
-
-Scopes `assets:read` / `assets:write`, `trademarks:read`: assets, their documents and holders, people, alerts,
-reviews, valuation, reports, trademark procedures (read only). In the contract today:
-`GET /assets` ([listAssets](https://api.safecreative.org/v3/docs/en#listAssets)), the upload purpose `asset_document`
-and the operation kinds `portfolio_report`, `review_act`, `secret_act`. Do not call planned operations
-in production code and do not invent their fields: check `https://api.safecreative.org/v3/openapi.yaml` (or the
-changelog, `https://api.safecreative.org/v3/docs/en/changelog`).
+- The Intangible assets section reuses Evidence from its slots: a file sealed with `POST /evidence/files` is added to
+  an asset by its certificate code, a signed document by its code, and sending a document to sign from a slot, the
+  appraisal report and the acts spend one Evidence certification each ([intangible assets](intangible-assets.md)).

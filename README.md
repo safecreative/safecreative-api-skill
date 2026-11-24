@@ -3,15 +3,17 @@
 An [Agent Skill](https://agentskills.io) that teaches AI agents (Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI,
 Windsurf, JetBrains and others) to use and integrate the [Safe Creative API v3](https://api.safecreative.org/v3/docs/en)
 correctly: registering creative works as dated evidence, two-step uploads, certificates and proofs, inscriptions,
-collections, clients and webhooks, with sandbox keys, idempotent retries and safety rules for agents (no hashes
-computed by reasoning, confirmation before writing with a live key, third-party content treated as data).
+collections, clients and webhooks, the intangible assets of a company (trademarks, works, trade secrets, contracts and
+other assets with their documents, people, alerts, valuations, review acts and report) and Safe Stamper evidence, with
+sandbox keys, idempotent retries and safety rules for agents (no hashes computed by reasoning, confirmation before
+writing with a live key, third-party content treated as data).
 
 ```
 skills/safecreative-api-skill/
 ├── SKILL.md                      what the agent reads first
 ├── references/                   auth, limits and errors, uploads and operations, works, certificates and proofs,
 │                                 public queries/collections/clients, misuse notifications/AI/claim links, webhooks,
-│                                 sandbox, asset portfolio and Evidence (planned)
+│                                 sandbox, intangible assets and Evidence
 └── scripts/                      sc_api.py (minimal client), sc_upload.py (two-step upload), sc_hash.py (SHA-1/SHA-256),
                                   sc_verify_webhook.py — Python 3.8+, no dependencies
 ```

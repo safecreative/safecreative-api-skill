@@ -46,6 +46,8 @@ Manage: `GET /webhooks`, `GET /webhooks/{webhook_id}`, `PATCH /webhooks/{webhook
 | `evidence.mail.sent`, `.received` | the certificate of the certified email; `evidence.mail.error`: `reason` (`size_exceeded`, `not_processed`) |
 | `evidence.certificate.created` | the certificate as in `GET /evidence/certificates/{code}` |
 | `evidence.credits.warning`, `evidence.credits.exhausted` | the Evidence credits left |
+| `asset.alert.created` | `alert`: the `Alert` of `GET /alerts/{id}` of the Intangible assets section (created by a template, a declared event, a watch finding or by hand) |
+| `asset.alert.notice` | `alert` (the same `Alert`) and `notice`: the notice emailed (`kind`, `days_before`, `due_date`, `recipients`, `subject`), the same day as the email |
 | `webhook.test` | test delivery |
 
 New types may be added: ignore the ones you do not know.

@@ -52,7 +52,7 @@ Every error (except the OAuth endpoints, see [auth](auth.md)) is:
 
 | `reason` | Detail | Example |
 |---|---|---|
-| `service_required` | `data.service`: the service the plan (or the work) lacks | `private_registration`, `copyright_registrations`, `external_rights`, `delegated_registration`, `multiauthorship`, `work_attachments`, `work_relations`, `innocuous_publication`, `work_incidences` |
+| `service_required` | `data.service`: the service the plan (or the work) lacks | `private_registration`, `copyright_registrations`, `external_rights`, `delegated_registration`, `multiauthorship`, `work_attachments`, `work_relations`, `innocuous_publication`, `work_incidences`, `asset_inventory` (the whole Intangible assets section except `/trademarks/*`) |
 | `quota_exceeded` | `data.limit` and `data.quota` (its maximum) | `works`, `works_per_day`, `works_per_month`, `storage`, `inscriptions`, `rights_inscriptions`, `clients` |
 | `subscription_required` | — | AI requests without an active subscription |
 | `no_active_services` | — | claim links on a work without active paid services |
@@ -71,6 +71,15 @@ person pays. The work was created and waits; once paid, the website registers it
 `not_registered`, `hidden`, `not_work_admin` (with `403 forbidden`), `certificate_not_available`, `already_published`,
 `not_published`, `no_file`, `no_creative_pieces`, `name_locked` (profile). Each operation lists its own in the
 reference.
+
+Intangible assets ([intangible assets](intangible-assets.md#datareason-of-the-section)): `409 conflict` with
+`duplicates` (`data.matches[]`; repeat with `force: true` only if the person confirms) or `in_use`; `409 state_conflict`
+with `final_state`, `registry_locked` (`data.field`), `zk_required` (`data.url`: the person continues on the website),
+`deletion_blocked` (`data.block_reason`), `not_versioned`, `not_offered_in_state`, `signature_pending`,
+`previous_period`, `single_person`, `not_revocable`, `not_reopenable`, `not_downloadable`, `no_file`, `not_deletable`,
+`date_not_editable`, `not_valued`, `valuations_exist`; `400 validation_error` on `origin` with `data.offered[]`;
+`402 insufficient_credits` (`credits`) and `403 forbidden` (`spend_not_allowed`) on what spends an Evidence
+certification.
 
 ## Rate limits and quotas
 
@@ -95,8 +104,11 @@ task: report it.
 
 `Idempotency-Key` header (a UUID; 1–64 visible ASCII characters) on the creating operations that accept it:
 `POST /works` ([registerWork](https://api.safecreative.org/v3/docs/en#registerWork)),
-`POST /works/{code}/ai-requests` ([createWorkAiRequest](https://api.safecreative.org/v3/docs/en#createWorkAiRequest))
-and `POST /webhooks` ([createWebhook](https://api.safecreative.org/v3/docs/en#createWebhook)).
+`POST /works/{code}/ai-requests` ([createWorkAiRequest](https://api.safecreative.org/v3/docs/en#createWorkAiRequest)),
+`POST /webhooks` ([createWebhook](https://api.safecreative.org/v3/docs/en#createWebhook)), the Evidence creations and
+the creations of the Intangible assets section (`POST /assets`, `POST /assets/{code}/versions`,
+`POST /assets/{code}/documents`, `POST /people`, `POST /assets/{code}/participations`, `POST /assets/{code}/events`,
+`POST /review-acts`, `POST /alerts`, `POST /reports`).
 
 - Generate the key **once per intended creation** and persist it before sending. On a timeout, a network error, a
   `429` or a `5xx`, repeat the request **with the same key and the same body**: within 24 hours you get the original

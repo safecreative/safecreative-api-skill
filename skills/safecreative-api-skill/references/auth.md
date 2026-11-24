@@ -45,8 +45,8 @@ filters with `api_key_id`. `sections` are the sections enabled for the account (
 | `account:read` (always granted) / `account:write` | `GET /me`, limits, usage, profile, invoices, departments, operators; webhooks (`account:write` to manage them and the profile) |
 | `catalog:read` (always granted) | catalogs and the public queries (`GET /public/works`…) |
 | `works:read` / `works:write` | works, inscriptions, certificates, proofs, collections, clients |
-| `assets:read` / `assets:write` | the intangible assets (planned) |
-| `trademarks:read` | trademark procedures, read only (planned) |
+| `assets:read` / `assets:write` | the intangible assets: assets, documents, people, events, reviews and acts, valuation, alerts, actions, the report and the search ([intangible assets](intangible-assets.md)) |
+| `trademarks:read` | trademark registration files and watches, read only (also for accounts without the Intangible assets service) |
 | `evidence:read` / `evidence:write` | Safe Stamper evidence: certificates, web captures, navigations, certified notifications, signed documents, credits |
 
 `:write` includes `:read`. Missing scope: `403 insufficient_scope`. A section the account does not have:

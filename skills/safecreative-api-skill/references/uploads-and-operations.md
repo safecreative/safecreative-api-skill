@@ -50,8 +50,8 @@ created the upload sees it.
 | `work_attachment` | `POST /works/{code}/attachments` |
 | `collection_image` | `PUT /collections/{code}/image` |
 | `client_image` | `PUT /clients/{client_id}/image` |
-| `asset_document` | the intangible assets (planned) |
-| `asset_image` | the logo of a trademark asset (planned) |
+| `asset_document` | `POST /assets/{code}/documents` (`upload_id`, origins `file` and `office_certificate`), the certificate of an official registration in `POST /assets` ([intangible assets](intangible-assets.md)) |
+| `asset_image` | the logo of a trademark asset: `data.image.upload_id` in `POST /assets` and `PATCH /assets/{code}` (an image, up to 10 MB) |
 | `evidence_file` | `POST /evidence/files` (`upload_id`): the file is kept by Safe Stamper |
 | `signed_document_pdf` | `POST /evidence/signed-documents` (`upload_id`) |
 | `notification_attachment` | `POST /evidence/notifications` (`attachments`) |
@@ -86,12 +86,15 @@ and `operation.failed` ([webhooks](webhooks.md)). `status` is `pending` or `runn
 | `web_capture` | `POST /evidence/web-captures` (the `id` is the `job` of `GET /evidence/web-captures/{job}`) | `result.web_capture` (`job`, `state`) and `result.certificate` (`code`, `type`, `temporary`) |
 | `notification` | `POST /evidence/notifications` | `result.notification`: `code`, `state` |
 | `signed_document` | `POST /evidence/signed-documents` | `result.signed_document`: `code`, `state` |
+| `portfolio_report` | `POST /reports` | `result.report`: `file_name`, `day`, `requested_by`, `included_assets`, `expires_at`, `download` (issued afresh on each read while the file exists) |
+| `review_act` | `POST /review-acts` | `result.review_act`: `id`, `act_date`, `certificate_code`, `asset_count`, `reviewed_count`, `unreviewed_count` |
+| `secret_act` | `POST /assets/{code}/documents` with `origin: generated` | `result.document`: `id`, `asset_code`, `slot`, `certificate_code` |
 
 A failed operation carries `error.code`: `url_fetch_failed` (the file could not be fetched, or the account already
 registered the same content), `proof_failed`, `ai_request_failed`, `ai_request_cancelled`, `file_certificate_failed`,
-`web_capture_failed`, `notification_failed` or `signed_document_failed`. The kinds `portfolio_report`, `review_act`
-and `secret_act` belong to the Intangible assets section, which is planned; their failures are `portfolio_report_failed`,
-`review_act_failed`, `secret_act_failed`, `insufficient_credits` and `access_denied`.
+`web_capture_failed`, `notification_failed`, `signed_document_failed`, `portfolio_report_failed`, `review_act_failed`,
+`secret_act_failed`, and for the acts also `insufficient_credits` (no certifications left; nothing was sealed) and
+`access_denied` (the actor can no longer do it).
 
 ## Downloads
 
