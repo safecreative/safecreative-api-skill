@@ -237,5 +237,13 @@ chatting with the agent and contracting a watch happen on the website.
 ## Sandbox
 
 The whole section works on the sandbox with your own data; what is sealed in Safe Stamper runs in test mode and spends
-nothing ([sandbox](sandbox.md)). `POST /assets` with a `name` that starts with `sandbox-quota-exceeded` answers
-`403 plan_limit_reached`.
+nothing ([sandbox](sandbox.md)). Magic values of the section (the table with every value is in [sandbox](sandbox.md)):
+`POST /assets` with a `name` that starts with `sandbox-quota-exceeded` answers `403 plan_limit_reached`, and with
+`sandbox-duplicates` the `409 conflict` of duplicates (`force: true` creates it); on `POST /assets/{code}/documents` an
+upload whose file name starts with `sandbox-insufficient-credits` (in `send_to_sign`) answers `402 insufficient_credits`
+and one that starts with `sandbox-zk-required` (`modality: standard`) the `409 state_conflict` of `zk_required`; the same
+file-name prefix on the report of `PUT /assets/{code}/valuation/appraised` answers `402 insufficient_credits`;
+`POST /alerts` with a `title` that starts with `sandbox-notice-sent` records a notice as sent at once (`asset.alert.notice`
+right after `asset.alert.created`); and `POST /reports` with a `filters.q` that starts with `sandbox-report-failed`
+answers `202` with the operation already `failed` (`portfolio_report_failed`). `POST /review-acts`, `origin: generated`
+and the download of a registration document take no free input and have no magic value.
