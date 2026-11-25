@@ -80,7 +80,7 @@ and `operation.failed` ([webhooks](webhooks.md)). `status` is `pending` or `runn
 | `kind` | Started by | `result` when `done` |
 |---|---|---|
 | `url_fetch` | `POST /works` with `file.url` | `result.work`: `code` and `state` of the work |
-| `proof` | `POST /works/{code}/proofs/registration`, `POST /works/{code}/proofs/creative-process` | `proof`, `work_code`, `proof_id`, `language`, `email` (only if also emailed) and `download` (`download_url`, `expires_at`, `file_name`) |
+| `proof` | `POST /works/{code}/proofs/registration`, `POST /works/{code}/proofs/creative-process` | `proof`, `work_code`, `proof_id`, `language`, `expires_at` (when the package is deleted) and `download` (`download_url`, `expires_at`, `file_name`: a signed URL issued afresh on each read while the package exists) |
 | `ai_request` | `POST /works/{code}/ai-requests` | `result.ai_request`: `id`, `work_code`, `state` |
 | `file_certificate` | `POST /evidence/files` | `result.certificate`: `code`, `state` |
 | `web_capture` | `POST /evidence/web-captures` (the `id` is the `job` of `GET /evidence/web-captures/{job}`) | `result.web_capture` (`job`, `state`) and `result.certificate` (`code`, `type`, `temporary`) |
@@ -100,7 +100,8 @@ registered the same content), `proof_failed`, `ai_request_failed`, `ai_request_c
 
 Files are never returned inline. A `Download` is
 `{ "download_url": "…", "expires_at": "…", "file_name": "…", "size": … }`: a signed URL valid until `expires_at`
-(about one hour for originals and certificates; a proof package lasts until the proof expires), fetched **without**
+(about one hour for originals and certificates, and for a proof package too: read the operation or the proof again
+for a new one), fetched **without**
 `Authorization` (it may point to `GET /downloads/{token}` or to the storage). When it expires,
 ask the API again for a new one.
 

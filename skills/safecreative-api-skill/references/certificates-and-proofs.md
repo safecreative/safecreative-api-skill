@@ -1,10 +1,13 @@
 # Certificates and proofs
 
 All of them need a `registered` work: before that they answer `409 state_conflict` with `data.reason`
-`not_registered`. Reading and generating them needs `works:read` (they change nothing in the work). The language is
-the `lang` query parameter (`en`, `es`), else `Accept-Language`, else English. They are delivered as temporary
-downloads (see [downloads](uploads-and-operations.md#downloads)): give the person the file or the link only when they
-asked for it.
+`not_registered`. Reading them (`GET`) needs `works:read`; generating one (`POST`: a new signed PDF, or a proof package
+built in the background) needs `works:write`. Some need a service of the plan, as on the website: the creative process
+certificate (`work_workshop`), the inscription and rights certificates (`work_certificate`), the registration proof
+(`registration_proof`) and the creative process proof (`work_workshop`); without it, `403 plan_limit_reached` with
+`data.reason` `service_required` and `data.service`. The language is the `lang` query parameter (`en`, `es`), else
+`Accept-Language`, else English. They are delivered as temporary downloads (see
+[downloads](uploads-and-operations.md#downloads)): give the person the file or the link only when they asked for it.
 
 ## Composed certificates: `GET` = latest, `POST` = new
 
@@ -50,16 +53,19 @@ the same PDF, as a `Download` (no `certificate_id` wrapper).
 
 ## Proof packages (ZIP): an operation with a download
 
-A proof package bundles certificates, evidence and guides of a registered work.
+A proof package bundles certificates, evidence and guides of a registered work. The API never sends it by email: the
+download arrives in the operation.
 
 1. `POST /works/{code}/proofs/registration` ([requestRegistrationProof](https://api.safecreative.org/v3/docs/en#requestRegistrationProof))
-   or `POST /works/{code}/proofs/creative-process` (needs creative pieces), with an optional body
-   `{ "email": "…" }` to also send it by email (then `work.proof_sent` is emitted; without it no email is sent).
+   or `POST /works/{code}/proofs/creative-process` (needs creative pieces), with no body (`works:write`).
    Answer: `202` with an `Operation` of kind `proof`, `running`.
 2. Follow the operation (a few minutes; longer while timestamps are pending) or wait for `operation.completed`.
-   `result.download` is the ZIP; `result.proof_id`, `result.language`. It fails with `error.code` `proof_failed`.
+   When it is `done`, `result.download` is a signed URL of the ZIP valid about one hour, issued afresh on each read of
+   the operation while the package exists; `result.proof_id`, `result.language`, `result.expires_at` (when the package
+   is deleted). It fails with `error.code` `proof_failed`.
 3. Afterwards `GET /works/{code}/proofs/registration` (or `GET /works/{code}/proofs/creative-process`) returns the
-   latest `Proof` in that language (`proof_id`, `generated_at`, `expires_at`, `language`, `download`) while it lasts. With
-   none, or once it has expired, `404 not_found` with `data.reason` `no_proof` or `expired`: request a new one.
+   latest `Proof` in that language (`proof_id`, `generated_at`, `expires_at`, `language`, and a new signed `download`
+   each time) while the package lasts. With none, or once it has expired, `404 not_found` with `data.reason` `no_proof`
+   or `expired`: request a new one.
 
-Do not request a new proof on every read: `GET` the latest first.
+Do not request a new proof on every read: `GET` the latest first (it only needs `works:read`).

@@ -36,7 +36,7 @@ Manage: `GET /webhooks`, `GET /webhooks/{webhook_id}`, `PATCH /webhooks/{webhook
 | `work.deleted` | `code` |
 | `work.url_fetch_failed` | `code`, `url`, `reason` (`download_failed`, `file_size_mismatch`, `checksum_mismatch`, `work_not_found`, `unauthorized`, `missing_authorization`, `unexpected_work_state`, `already_registered`, `retry_later`…) |
 | `work.certificate_ready` | `code`, `certificate_type` (`registration` or `rights`), `holder` (for `rights`) |
-| `work.proof_sent` | `code`, `proof_type` (`registration` or `creative_process`); only when the proof was requested with `email` |
+| `work.proof_sent` | `code`, `proof_type` (`registration` or `creative_process`); only for a proof package requested from the website and emailed (the API never emails a proof: follow its operation) |
 | `account.profile_updated` | `code`, `deleted` |
 | `oauth.grant_revoked` | a user revoked the authorization of your OAuth client (webhooks scoped to the client) |
 | `operation.completed`, `operation.failed` | any asynchronous operation ([operations](uploads-and-operations.md#asynchronous-operations)) |

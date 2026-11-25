@@ -85,8 +85,9 @@ declarations are true. Do not write code, comments or messages that claim otherw
 5. **Follow** — `GET /works/{code}` until `registered` (`sc_api.py wait-work <code>`), or a webhook on
    `work.state_changed` ([webhooks](references/webhooks.md)).
 6. **Certificates** — `GET /works/{code}/certificates/registration` returns the latest certificate (generating the
-   first), `POST` the same path generates a new one; the PDF comes as a temporary `download`. The registration proof
-   package is an operation: `POST /works/{code}/proofs/registration`. [Certificates and proofs](references/certificates-and-proofs.md).
+   first), `POST` the same path generates a new one (`works:write`); the PDF comes as a temporary `download`. The
+   registration proof package is an operation (`works:write`, never emailed; the signed download arrives in its
+   `result`): `POST /works/{code}/proofs/registration`. [Certificates and proofs](references/certificates-and-proofs.md).
 
 ## Errors at a glance
 
