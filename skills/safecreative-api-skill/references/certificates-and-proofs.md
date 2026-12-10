@@ -14,7 +14,7 @@ certificate (`work_workshop`), the inscription and rights certificates (`work_ce
 | Certificate | `GET` (latest) | `POST` (new) |
 |---|---|---|
 | Registration (license and holders) | `GET /works/{code}/certificates/registration` ([getRegistrationCertificate](https://api.safecreative.org/v3/docs/en#getRegistrationCertificate)) | `POST /works/{code}/certificates/registration` ([createRegistrationCertificate](https://api.safecreative.org/v3/docs/en#createRegistrationCertificate)) |
-| Creative process (needs creative pieces: `no_creative_pieces`) | `GET /works/{code}/certificates/creative-process` | `POST /works/{code}/certificates/creative-process` |
+| Creative process (the certified dossier of all the pieces of the work; needs pieces: `no_creative_pieces`; query `wording` `without_ai` (default) or `with_ai`, and `GET` returns the latest of that wording; `Certificate.wording`) | `GET /works/{code}/certificates/creative-process` | `POST /works/{code}/certificates/creative-process` |
 | Blockchain anchoring (`no_blockchain_registration` until anchored) | `GET /works/{code}/certificates/blockchain` | `POST /works/{code}/certificates/blockchain` |
 | Certified publication (only the account that published: `not_publication_owner`) | `GET /works/{code}/certificates/publication` | `POST /works/{code}/certificates/publication` |
 
@@ -57,7 +57,7 @@ A proof package bundles certificates, evidence and guides of a registered work. 
 download arrives in the operation.
 
 1. `POST /works/{code}/proofs/registration` ([requestRegistrationProof](https://api.safecreative.org/v3/docs/en#requestRegistrationProof))
-   or `POST /works/{code}/proofs/creative-process` (needs creative pieces), with no body (`works:write`).
+   or `POST /works/{code}/proofs/creative-process` (needs pieces on the work: [works](works.md#creative-process-pieces-and-authors-notes); the ZIP carries every piece with its timestamps and the dossier without AI information), with no body (`works:write`).
    Answer: `202` with an `Operation` of kind `proof`, `running`.
 2. Follow the operation (a few minutes; longer while timestamps are pending) or wait for `operation.completed`.
    When it is `done`, `result.download` is a signed URL of the ZIP valid about one hour, issued afresh on each read of

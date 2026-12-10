@@ -48,6 +48,7 @@ created the upload sees it.
 | `work_file` | `POST /works` (`file.upload_id`) |
 | `work_thumbnail` | `PUT /works/{code}/thumbnail` |
 | `work_attachment` | `POST /works/{code}/attachments` |
+| `creative_piece` | `POST /works/{code}/pieces` (`upload_id`; a piece of the creative process, [works](works.md#creative-process-pieces-and-authors-notes)) |
 | `collection_image` | `PUT /collections/{code}/image` |
 | `client_image` | `PUT /clients/{client_id}/image` |
 | `asset_document` | `POST /assets/{code}/documents` (`upload_id`, origins `file` and `office_certificate`), the certificate of an official registration in `POST /assets` ([intangible assets](intangible-assets.md)) |

@@ -112,7 +112,7 @@ declarations are true. Do not write code, comments or messages that claim otherw
 - [auth](references/auth.md) — keys, scopes, `GET /me`, OAuth 2.1
 - [limits and errors](references/limits-and-errors.md) — error shape and codes, `PlanLimitData`, `PaymentRequiredData`, rate limits and quotas, `Idempotency-Key`
 - [uploads and operations](references/uploads-and-operations.md) — two-step uploads, `purpose`, `Operation` and its `result`, downloads
-- [works](references/works.md) — registration by `upload_id` or URL, pre-registration and finalize, payment, read/list/change, inscriptions and co-authorship, declarations, attachments, relations, labels, publication
+- [works](references/works.md) — registration by `upload_id` or URL, pre-registration and finalize, payment, read/list/change, inscriptions and co-authorship, declarations, attachments, relations, labels, publication, creative process (pieces and author's notes)
 - [certificates and proofs](references/certificates-and-proofs.md)
 - [public queries, collections and clients](references/public-collections-clients.md)
 - [misuse notifications, AI services and claim links](references/incidences-ai-claims.md)

@@ -54,7 +54,7 @@ Every error (except the OAuth endpoints, see [auth](auth.md)) is:
 |---|---|---|
 | `service_required` | `data.service`: the service the plan (or the work) lacks | `private_registration`, `copyright_registrations`, `external_rights`, `delegated_registration`, `multiauthorship`, `work_attachments`, `work_relations`, `innocuous_publication`, `work_incidences`, `asset_inventory` (the whole Intangible assets section except `/trademarks/*`) |
 | `quota_exceeded` | `data.limit` and `data.quota` (its maximum) | `works`, `works_per_day`, `works_per_month`, `storage`, `inscriptions`, `rights_inscriptions`, `clients` |
-| `subscription_required` | — | AI requests without an active subscription |
+| `subscription_required` | — | AI requests, or creative pieces and author's notes, without a paid subscription |
 | `no_active_services` | — | claim links on a work without active paid services |
 
 Tell the person what is missing; upgrading or buying happens on the website, never through the API.
@@ -68,8 +68,9 @@ person pays. The work was created and waits; once paid, the website registers it
 ### `409` reasons
 
 `state_conflict` and `forbidden` carry `data.reason` (and often `data.state` or `data.field`). Common ones on works:
-`not_registered`, `hidden`, `not_work_admin` (with `403 forbidden`), `certificate_not_available`, `already_published`,
-`not_published`, `no_file`, `no_creative_pieces`, `name_locked` (profile). Each operation lists its own in the
+`not_registered`, `hidden`, `not_work_admin` and `cannot_manage_work` (with `403 forbidden`), `certificate_not_available`,
+`already_published`, `not_published`, `no_file`, `no_creative_pieces`, `already_in_work` (a piece already in the work),
+`registering` and `payment_pending` (creative process on a work in those states), `name_locked` (profile). Each operation lists its own in the
 reference.
 
 Intangible assets ([intangible assets](intangible-assets.md#datareason-of-the-section)): `409 conflict` with

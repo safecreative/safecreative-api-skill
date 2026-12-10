@@ -160,4 +160,38 @@ Three declarations with history, never applied by default (the API only declares
   `DELETE /works/{code}/publication` (only the account that published). Its certificate: see
   [certificates](certificates-and-proofs.md).
 
+## Creative process (pieces and author's notes)
+
+The creative process of a work: **pieces** (sketches, intermediate parts, references or instructions to an AI, each
+timestamped with a certain date when registered) and **author's notes** (dated text, not timestamped). It can be
+documented on a work in progress (`pre_registered`) and keeps growing after the registration. Reading needs
+`works:read`; writing needs `works:write`, a paid plan (`403 plan_limit_reached`, `data.reason`
+`subscription_required`) and being able to manage the work (`403 forbidden`, `data.reason` `cannot_manage_work`);
+a work in `registering` or `payment_pending` answers `409 state_conflict` with that state in `data.reason`.
+
+- **List**: `GET /works/{code}/creative-process` → `pieces` (oldest first, by `sealed_at`), `notes`, `milestones`
+  (the registration and each earlier version), `piece_count`, `first_sealed_at`, `last_sealed_at`,
+  `has_ai_information`, `in_progress`. One piece: `GET /works/{code}/pieces/{piece_id}` (adds `works`, the codes
+  of the live works it is in that the actor can see).
+- **New piece**: `POST /works/{code}/pieces` with exactly one source — `upload_id` (`purpose: creative_piece`, any
+  file type, up to the work file size) or `text` (up to 100,000 characters) — plus `type` (required: `idea`,
+  `process`, `reference`, `ai_instruction`), `title` (up to 255; default the file name or the start of the text),
+  `description` (up to 5,000), `ai_use` (`no_ai`, `ai_assisted`, `ai_generated`; absent = no information) and
+  `ai_tool` (only with AI). Use an `Idempotency-Key`: the upload can be used once. Answer `201` with the `Piece`
+  (`id`, `sealed_at`, `content.kind` `file`|`text`, `shared`).
+- **A piece of another work**: `POST /works/{code}/pieces` with `{ "piece_id": "…" }` and nothing else. The piece
+  is **linked, not copied**: it stays in the works it was in, and editing its type or AI use changes it everywhere.
+  Unknown, foreign or invisible piece → `400 validation_error` on `piece_id`; already in the work →
+  `409 state_conflict` `already_in_work`.
+- **Edit**: `PATCH /works/{code}/pieces/{piece_id}` with any of `title`, `description`, `type`, `ai_use`, `ai_tool`
+  (never the content, the date or the hash; `ai_use: none` clears the AI information).
+- **Remove**: `DELETE /works/{code}/pieces/{piece_id}` removes the piece from that work and answers `200` with
+  `deleted`: `false` if it stays in other works, `true` if this was its last work and the piece is gone for good
+  (confirm with the person before removing).
+- **Download**: `GET /works/{code}/pieces/{piece_id}/download` → a signed `Download` of the content.
+- **Author's note**: `POST /works/{code}/author-notes` with `{ "text": "…" }` (1 to 5,000 characters) → `201`
+  `AuthorNote` (`id`, `text`, `created_at`); it cannot be edited or deleted.
+- **Certified dossier and proof**: the creative process certificate (`wording` `without_ai` | `with_ai`) and proof
+  package of all the pieces of the work, only on registered works: [certificates](certificates-and-proofs.md).
+
 Misuse notifications, AI services and claim links: [incidences, AI and claim links](incidences-ai-claims.md).
