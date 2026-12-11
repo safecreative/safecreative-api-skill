@@ -147,6 +147,7 @@ Three declarations with history, never applied by default (the API only declares
 
 - **Attachments** (files outside the registration): `GET /works/{code}/attachments`; `POST /works/{code}/attachments`
   with `{ "upload_id": …, "title": …, "public": false }` (`purpose: work_attachment`);
+  `PATCH /works/{code}/attachments/{attachment_id}` with `title` and/or `public` (never the file);
   `DELETE /works/{code}/attachments/{attachment_id}`; `GET /works/{code}/attachments/{attachment_id}/download`. Needs
   the `work_attachments` service and an account that administers the work.
 - **Relations** between works of the account: `GET /works/{code}/relations`; `POST /works/{code}/relations` with
