@@ -86,10 +86,17 @@ For applications used by several Safe Creative users. Not needed to automate you
 - Client authentication: `client_id`/`client_secret` in the body (JSON or form) or HTTP Basic.
 - `POST /oauth/revoke` (RFC 7009; revoking a refresh token revokes its access tokens; always `200`) and
   `POST /oauth/introspect` (RFC 7662: `active`, `scope`, `client_id`, `exp`, `sub`, `account`).
-- Errors of these three endpoints use the RFC 6749 shape, not the API one:
+- Errors of these endpoints use the RFC 6749 shape, not the API one:
   `{ "error": "invalid_grant", "error_description": "…", "request_id": "req_…" }` with `error` one of
   `invalid_request`, `invalid_client`, `invalid_grant`, `unauthorized_client`, `unsupported_grant_type`,
-  `invalid_scope`.
+  `invalid_scope`, `invalid_target`.
+- **Agents and MCP clients** (no client requested in advance): discovery at
+  `https://api.safecreative.org/.well-known/oauth-authorization-server` (RFC 8414; also under `/v3`); dynamic
+  registration with `POST /oauth/register` (RFC 7591: `client_name`, `redirect_uris`, `token_endpoint_auth_method`
+  `none` or a secret; active at once, section scopes only, no `client_credentials`, 10 per hour and IP) or the HTTPS URL
+  of a client metadata document as `client_id`; `resource=https://mcp.safecreative.org/mcp` (RFC 8707) when the token
+  is for the MCP server (the API then rejects it: the MCP server exchanges it, RFC 8693); every redirect back carries
+  `iss` (RFC 9207). The user picks the sections on the consent page.
 - When a user revokes the authorization, webhooks scoped to the client receive `oauth.grant_revoked`.
 
 OAuth clients and tokens exist on production only for now: the sandbox accepts API keys (`sc_test_…`).

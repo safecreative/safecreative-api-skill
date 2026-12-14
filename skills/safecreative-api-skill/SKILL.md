@@ -146,4 +146,4 @@ They send requests only to the Safe Creative API (and the upload URL it returns)
 - Errors: the `doc_url` of each error (for example https://api.safecreative.org/v3/docs/en#description/validation_error)
   · Changelog: https://api.safecreative.org/v3/docs/en/changelog
 
-An MCP server (`mcp.safecreative.org`) will come later; until then, call the API directly with these rules.
+MCP server: `https://mcp.safecreative.org/mcp` (Streamable HTTP; OAuth 2.1 with discovery and dynamic registration, or an API key as `Authorization` header; the sandbox only by `sc_test_` key). Same rules as here; details in https://api.safecreative.org/v3/docs/en/agents.
