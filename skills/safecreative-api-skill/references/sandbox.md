@@ -13,7 +13,8 @@
 - In the same place, the owner can switch the **plan of the sandbox account** to try features of another plan before
   buying it. It does not touch production.
 - `GET /me` answers `environment: test`, and every response carries `X-SC-Environment: test`.
-- Only API keys work on the sandbox (no OAuth clients, operators or departments for now).
+- Only API keys work on the sandbox (no OAuth clients, operators or departments for now). The MCP server reaches the
+  sandbox the same way: a `sc_test_` key as the credential of the connection.
 
 ## What is different
 

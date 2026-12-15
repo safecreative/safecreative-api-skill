@@ -38,6 +38,19 @@ Check a key with `GET /me` ([getMe](https://api.safecreative.org/v3/docs/en#getM
 `environment` is `live` or `test`. `credential.id` is what a webhook accepts as its scope and what `GET /works`
 filters with `api_key_id`. `sections` are the sections enabled for the account (`common`, `pi`, `iac`, `evidence`).
 
+The rest of the account (`account:read`; `account:write` to change it):
+
+- `GET /me/plan`, `GET /me/limits`, `GET /me/usage`: plan, quotas and consumption ([limits](limits-and-errors.md)).
+- `GET /me/profile` ([getMyProfile](https://api.safecreative.org/v3/docs/en#getMyProfile)): the account's own details,
+  not the operator's. `PATCH /me/profile` changes only the fields sent (an empty string clears a text field); owner
+  and administrator operators only (`403 forbidden`); the email address cannot be changed through the API, and the
+  name is locked once the identity is verified or the account has registered works in its own name
+  (`409 state_conflict`, `data.reason` `name_locked`).
+- `GET /me/invoices` ([listMyInvoices](https://api.safecreative.org/v3/docs/en#listMyInvoices)): newest first; owner
+  only (`403 forbidden` for operators).
+- `GET /operators` and `GET /departments`: the operators and departments of the account; owner and administrator
+  operators only. `GET|PUT /me/portfolio-settings`: [intangible assets](intangible-assets.md).
+
 ## Scopes
 
 | Scope | Covers |

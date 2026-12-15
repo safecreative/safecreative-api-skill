@@ -2,7 +2,7 @@
   "$schema": "https://context7.com/schema/context7.json",
   "url": "https://context7.com/safecreative/safecreative-api-skill",
   "projectTitle": "Safe Creative API v3",
-  "description": "API to register creative works as dated evidence of authorship and to manage their certificates, proofs, inscriptions, collections, clients and webhooks.",
+  "description": "API to register creative works as dated evidence of authorship and to manage their creative process, certificates, proofs, inscriptions, collections, clients and webhooks, the intangible assets of a company and Safe Stamper evidence; also served as tools by the Safe Creative MCP server.",
   "folders": [
     "skills"
   ],

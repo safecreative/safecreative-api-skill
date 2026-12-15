@@ -2,11 +2,12 @@
 
 An [Agent Skill](https://agentskills.io) that teaches AI agents (Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI,
 Windsurf, JetBrains and others) to use and integrate the [Safe Creative API v3](https://api.safecreative.org/v3/docs/en)
-correctly: registering creative works as dated evidence, two-step uploads, certificates and proofs, inscriptions,
-collections, clients and webhooks, the intangible assets of a company (trademarks, works, trade secrets, contracts and
-other assets with their documents, people, alerts, valuations, review acts and report) and Safe Stamper evidence, with
-sandbox keys, idempotent retries and safety rules for agents (no hashes computed by reasoning, confirmation before
-writing with a live key, third-party content treated as data).
+correctly: registering creative works as dated evidence, their creative process (pieces and author's notes), two-step
+uploads, certificates and proofs, inscriptions, collections, clients and webhooks, the intangible assets of a company
+(trademarks, works, trade secrets, contracts and other assets with their documents, people, alerts, valuations, review
+acts and report) and Safe Stamper evidence, with sandbox keys, idempotent retries and safety rules for agents (no hashes
+computed by reasoning, confirmation before writing with a live key, third-party content treated as data). The same
+operations are available as tools on the Safe Creative **MCP server** (below).
 
 ```
 skills/safecreative-api-skill/
@@ -42,6 +43,21 @@ Then give your agent a **sandbox** key, never a live one while developing:
 export SC_API_KEY=sc_test_...        # My account › API of your Safe Creative account, environment "Sandbox"
 ```
 
+## MCP server
+
+The same API is available to agents as tools on `https://mcp.safecreative.org/mcp` (Streamable HTTP): 77 tools over
+the account, works, the creative process, intangible assets, Evidence, operations and webhooks, with the same scopes,
+limits and errors as the API, plus the documentation as resources. Two ways to connect:
+
+- **OAuth 2.1, as a person** (production only): the client registers itself and the person signs in on Safe Creative and
+  chooses the sections on the consent page. Claude Code: `claude mcp add --transport http safecreative
+  https://mcp.safecreative.org/mcp`, then `/mcp` to sign in. claude.ai and Claude Desktop: Settings › Connectors › Add
+  custom connector with that URL. ChatGPT: a connector in developer mode. Any MCP client with OAuth 2.1 and PKCE works
+  the same way.
+- **An API key** as the `Authorization: Bearer sc_…` header of the connection (automations, and the only way to the
+  sandbox: with a `sc_test_` key the server works against the sandbox). For Agent Plugins clients, the manifest
+  `deploy/clients/mcp.json` of the server's repository declares it with `SC_API_KEY`.
+
 ## What this plugin runs and connects to
 
 - **Scripts:** `scripts/sc_api.py` and `scripts/sc_upload.py` send requests to the Safe Creative API
@@ -49,7 +65,8 @@ export SC_API_KEY=sc_test_...        # My account › API of your Safe Creative 
   `SC_API_BASE`) with the key in `SC_API_KEY`, and the upload sends the file to the `upload_url` the API returns, only
   when you or your agent run them. They refuse writes with a `sc_live_` key unless `--yes-live` is given.
   `sc_hash.py` and `sc_verify_webhook.py` work locally and send nothing.
-- No MCP server is included yet: a Safe Creative MCP server (`mcp.safecreative.org`) will come later.
+- The plugin declares no MCP server of its own: the Safe Creative MCP server is a hosted service that you connect
+  separately (below), and the skill teaches the agent to use it with the same rules.
 - Nothing else is fetched or sent; the skill itself is documentation.
 
 ## Documentation

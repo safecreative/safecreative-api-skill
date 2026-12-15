@@ -8,7 +8,7 @@ and a public work is shown on its public page. Deleting a work is logical. Scope
 
 - Pick codes from the catalogs, never invent them: `GET /catalog/work-types` (or `GET /catalog/work-types/tree`),
   `GET /catalog/licenses` (the public catalog plus the account's own custom licenses, `custom: true`),
-  `GET /catalog/languages`; `lang=es` for Spanish names.
+  `GET /catalog/languages` (and `GET /catalog/countries` for ISO country codes); `lang=es` for Spanish names.
 - Avoid duplicates: compute the SHA-1 of the file with [scripts/sc_hash.py](../scripts/sc_hash.py) and look it up with
   `GET /works?sha1=<sha1>` (or `md5=`).
 - Check the plan when in doubt: `GET /me/plan`.

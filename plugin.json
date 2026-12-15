@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "safecreative-api",
-  "version": "0.1.0",
-  "description": "Use and integrate the Safe Creative API v3: register creative works as dated evidence, two-step uploads, certificates and proofs, inscriptions, collections, clients and webhooks, with sandbox keys, idempotent retries and agent safety rules.",
+  "version": "0.2.0",
+  "description": "Use and integrate the Safe Creative API v3: register creative works as dated evidence with their creative process, certificates and proofs, inscriptions, collections, clients and webhooks, the intangible assets of a company and Safe Stamper evidence, with sandbox keys, idempotent retries, agent safety rules and the Safe Creative MCP server.",
   "author": {
     "name": "Safe Creative",
     "url": "https://www.safecreative.org"
@@ -18,6 +18,8 @@
     "evidence",
     "certificates",
     "webhooks",
-    "api"
+    "api",
+    "intangible-assets",
+    "mcp"
   ]
 }
